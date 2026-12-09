@@ -1,12 +1,66 @@
 {% extends "base.html" %}
+{% from "photo_placeholder.html" import photo_placeholder with context %}
+
+{% macro sorting_options(material, key, photo_description) %}
+    <button class="outline-button redemption-sorting-trigger" type="button"
+            aria-haspopup="dialog" aria-controls="redemption-{{ key }}-sorting"
+            aria-describedby="redemption-{{ key }}-heading">{{ t('View sorting options') }}</button>
+    <dialog class="redemption-sorting-dialog" id="redemption-{{ key }}-sorting" aria-labelledby="redemption-{{ key }}-sorting-title">
+        <div class="redemption-sorting-dialog-header">
+            <h4 id="redemption-{{ key }}-sorting-title">{{ t(material) }}</h4>
+            <form method="dialog">
+                <button class="outline-button" type="submit" autofocus>{{ t('Close') }}</button>
+            </form>
+        </div>
+        <div class="redemption-sorting-dialog-body">
+            {{ photo_placeholder(t(photo_description)) }}
+            <div class="redemption-groups">
+                {% for group, brands in redemption_groups[material].items() %}
+                <details class="redemption-group">
+                    <summary>{{ group }}</summary>
+                    <div class="redemption-group-content">
+                        {% if brands %}
+                        <div>
+                            <p><strong>{{ t('Examples') }}</strong></p>
+                            <ul>
+                                {% for brand in brands %}
+                                <li>{{ brand }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% else %}
+                        <p class="redemption-group-status">{{ t('Container list pending.') }}</p>
+                        {% endif %}
+                    </div>
+                </details>
+                {% endfor %}
+                {% if material == 'Plastic bottles' %}
+                <div class="redemption-single-brands">
+                    <h4>{{ t('Single-brand returns') }}</h4>
+                    <p>{{ t('Keep each of these brands separate.') }}</p>
+                    <ul>
+                        {% for brand in plastic_single_brands %}
+                        <li>{{ brand }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </dialog>
+{% endmacro %}
 
 {% block title %}{{ t('Redemption Center') }} | Riverhead Beverage{% endblock %}
-{% block description %}{{ t('Find redemption hours, see examples of accepted returns, and learn how to donate your returns to Hannah’s Cans for Cancer.') }}{% endblock %}
+{% block description %}{{ t('Find redemption hours, learn how to sort and pack your returns, and see how to donate them to Hannah’s Cans for Cancer.') }}{% endblock %}
+
+{% block head %}
+    <script src="{{ url_for('static', path='redemption-sorting.js').path }}" defer></script>
+{% endblock %}
 
 {% block content %}
     <div class="shell redemption-page">
-        <h1>{{ t('Redemption Center') }}</h1>
         <div class="redemption-layout">
+            <h1>{{ t('Redemption Center') }}</h1>
             <section class="redemption-hours" aria-labelledby="redemption-hours-heading">
                 <h2 id="redemption-hours-heading">{{ t('Redemption Hours') }}</h2>
                 <dl class="business-hours">
@@ -25,32 +79,51 @@
                     <div class="redemption-option">
                         <h3>{{ t('Small returns') }}</h3>
                         <p>{{ t('Use the') }} <strong>{{ t('front entrance') }}</strong>. {{ t('You can sort your empties inside.') }}</p>
+                        {{ photo_placeholder(t('A photo of the front entrance customers use for small returns.')) }}
                     </div>
                     <div class="redemption-option">
                         <h3>{{ t('Large returns') }}</h3>
                         <p>{{ t('Use the') }} <strong>{{ t('back entrance') }}</strong>. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
+                        {{ photo_placeholder(t('A wide photo showing the back entrance and where customers can sort or drop off large returns.')) }}
                     </div>
                 </div>
             </section>
         </div>
 
-        <section class="redemption-accepted" aria-labelledby="accepted-heading">
-            <h2 id="accepted-heading">{{ t('What we accept') }}</h2>
-            <p>{{ t('We take back returns from a wide range of distributors and brands. Here are some examples.') }}</p>
-            <dl class="redemption-examples">
-                <div>
-                    <dt>{{ t('Distributors') }}</dt>
-                    <dd>{{ t('Claire Rose, Manhattan Distributors, and Boening.') }}</dd>
+        <section class="redemption-sorting" id="sorting-guide" aria-labelledby="sorting-heading">
+            <h2 id="sorting-heading">{{ t('How to sort your returns') }}</h2>
+            <p>{{ t('Separate plastic bottles, cans, and glass first. Then sort each material by the distributor or company that takes it back.') }}</p>
+
+            <section class="redemption-packing" aria-labelledby="at-home-heading">
+                <h3 id="at-home-heading">{{ t('How to pack your returns') }}</h3>
+                <p>{{ t('Use separate bags for plastic bottles and cans. We provide clear bags if you want to sort and bag your empties at home.') }}</p>
+                <div class="redemption-options redemption-packing-options">
+                    <div class="redemption-option">
+                        <h4 id="redemption-plastic-heading">{{ t('Plastic bottles') }}</h4>
+                        <p class="redemption-packing-count">{{ t('144 water bottles per bag.') }}</p>
+                        <ul>
+                            <li>{{ t('All bottles in a bag must be the same size.') }}</li>
+                        </ul>
+                        {{ sorting_options('Plastic bottles', 'plastic', 'One sorting guide showing the plastic bottle bags and which bottles go in each bag, with every distributor and single-brand group labeled.') }}
+                    </div>
+                    <div class="redemption-option">
+                        <h4 id="redemption-cans-heading">{{ t('Cans') }}</h4>
+                        <p class="redemption-packing-count">{{ t('240 cans per bag.') }}</p>
+                        <ul>
+                            <li>{{ t('All cans in a bag must be the same size and the same brand.') }}</li>
+                        </ul>
+                        {{ sorting_options('Cans', 'cans', 'One sorting guide showing the can bags and which cans go in each bag, with every distributor and brand group labeled.') }}
+                    </div>
+                    <div class="redemption-option">
+                        <h4 id="redemption-glass-heading">{{ t('Glass bottles') }}</h4>
+                        <p class="redemption-packing-count">{{ t('24 glass bottles per box.') }}</p>
+                        <ul>
+                            <li>{{ t('Place glass bottles in boxes, grouped by who takes them back.') }}</li>
+                        </ul>
+                        {{ sorting_options('Glass bottles', 'glass', 'One sorting guide showing the glass bottle boxes and which bottles go in each box, with every distributor group labeled.') }}
+                    </div>
                 </div>
-                <div>
-                    <dt>{{ t('Soda, seltzer, and energy drinks') }}</dt>
-                    <dd>{{ t('Coke, Pepsi, Canada Dry, Polar, Red Bull, and Monster.') }}</dd>
-                </div>
-                <div>
-                    <dt>{{ t('Bottled water') }}</dt>
-                    <dd>{{ t('Poland Spring, Wellsley Farms, and Kirkland.') }}</dd>
-                </div>
-            </dl>
+            </section>
         </section>
 
         <section class="redemption-donations" id="hannahs-cans-for-cancer" aria-labelledby="hannah-heading">

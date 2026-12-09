@@ -40,6 +40,30 @@ REDEMPTION_HOURS = {
     "Sunday": "10 AM–4 PM",
 }
 
+GLASS_REDEMPTION_GROUPS = {
+    "Claire Rose": ("Bud", "Greenport"),
+    "Manhattan": ("Coors", "Sam Adams", "Labatt"),
+    "Boening": ("Miller",),
+    "Union": (),
+}
+
+REDEMPTION_GROUPS = {
+    "Plastic bottles": {
+        "Poland Spring": ("Poland Spring", "Deer Park", "Pure Life"),
+        "Coke": ("Coke", "Sprite"),
+        "Pepsi": (),
+        "Canada Dry": (),
+        "Polar": (),
+    },
+    "Glass bottles": GLASS_REDEMPTION_GROUPS,
+    "Cans": dict.fromkeys(
+        (*GLASS_REDEMPTION_GROUPS, "SKI", "Coke", "Pepsi", "Canada Dry", "Polar", "Monster", "Red Bull"),
+        (),
+    ),
+}
+
+PLASTIC_SINGLE_BRANDS = ("Hal’s", "Kirkland", "Wesley Farms", "Smart Water")
+
 SOCIAL_LINKS = {
     "Instagram": "https://www.instagram.com/riverheadbeverage/",
     "Facebook": "https://www.facebook.com/RiverheadBeverage/",
@@ -135,7 +159,13 @@ async def about(request: Request):
 @app.get("/es/devolucion-de-envases", name="redemption_center_es", include_in_schema=False, response_class=HTMLResponse)
 @app.get("/redemption-center", response_class=HTMLResponse)
 async def redemption_center(request: Request):
-    return render_page(request, "redemption.html", redemption_hours=REDEMPTION_HOURS)
+    return render_page(
+        request,
+        "redemption.html",
+        redemption_hours=REDEMPTION_HOURS,
+        redemption_groups=REDEMPTION_GROUPS,
+        plastic_single_brands=PLASTIC_SINGLE_BRANDS,
+    )
 
 
 @app.get("/es/contacto", name="contact_es", include_in_schema=False, response_class=HTMLResponse)
