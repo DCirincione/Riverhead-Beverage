@@ -18,6 +18,7 @@ LANGUAGE_COOKIE = "riverhead_language"
 
 SITE_PAGES = (
     ("homepage", "Home"),
+    ("wholesale", "Wholesale"),
     ("redemption_center", "Redemption Center"),
     ("about", "About Us"),
     ("contact", "Contact"),
@@ -148,6 +149,12 @@ def render_page(request: Request, template: str, **context):
 @app.get("/", response_class=HTMLResponse)
 async def homepage(request: Request):
     return render_page(request, "index.html")
+
+
+@app.get("/es/venta-al-por-mayor", name="wholesale_es", include_in_schema=False, response_class=HTMLResponse)
+@app.get("/wholesale", response_class=HTMLResponse)
+async def wholesale(request: Request):
+    return render_page(request, "wholesale.html")
 
 
 @app.get("/es/nosotros", name="about_es", include_in_schema=False, response_class=HTMLResponse)

@@ -4,10 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{% block description %}{{ t('Welcome to Riverhead Beverage. Learn about us and find contact information.') }}{% endblock %}">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#000b26">
     <title>{% block title %}Riverhead Beverage{% endblock %}</title>
     <link rel="icon" type="image/png" href="{{ url_for('static', path='images/riverhead-beverage.png').path }}">
     <script src="{{ url_for('static', path='accessibility.js').path }}"></script>
+    <script src="{{ url_for('static', path='site.js').path }}" defer></script>
     <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}">
     {% block head %}{% endblock %}
 </head>
@@ -22,10 +23,18 @@
                 </span>
                 <span class="brand-name">Riverhead Beverage</span>
             </a>
-            <nav aria-label="{{ t('Main navigation') }}">
+            <button class="nav-toggle" type="button" aria-label="{{ t('Navigation menu') }}"
+                    aria-controls="site-navigation" aria-expanded="false" hidden>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path class="nav-toggle-bars" d="M4 6h16M4 12h16M4 18h16"/>
+                    <path class="nav-toggle-close" d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+            </button>
+            <nav id="site-navigation" aria-label="{{ t('Main navigation') }}">
                 <ul class="nav-list">
                     {% for route, label in site_pages %}
-                    <li><a href="{{ page_url(route) }}"{% if page == route %} aria-current="page"{% endif %}>{{ t(label) }}</a></li>
+                    <li><a href="{{ page_url(route) }}"{% if route == 'contact' %} class="nav-contact"{% endif %}{% if page == route %} aria-current="page"{% endif %}>{{ t(label) }}</a></li>
                     {% endfor %}
                 </ul>
             </nav>

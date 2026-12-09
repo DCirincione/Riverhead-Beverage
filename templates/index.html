@@ -24,7 +24,7 @@
             </a>
         </section>
 
-        <section class="shell home-section" id="what-we-carry" aria-labelledby="selection-heading" tabindex="-1">
+        <section class="shell home-section section-divider" id="what-we-carry" aria-labelledby="selection-heading" tabindex="-1">
             <h2 id="selection-heading">{{ t('What We Carry') }}</h2>
             <div class="home-catalog">
                 <article class="home-card">
@@ -47,7 +47,7 @@
             </div>
         </section>
 
-        <section class="home-seasonal" aria-labelledby="seasonal-heading" data-seasonal-carousel>
+        <section class="home-seasonal section-divider" aria-labelledby="seasonal-heading" data-seasonal-carousel>
             <div class="shell home-section home-feature">
                 <div class="home-feature-copy">
                     <h2 id="seasonal-heading">{{ t('Seasonal Picks') }}</h2>
@@ -84,7 +84,7 @@
             </div>
         </section>
 
-        <div class="shell home-section home-services">
+        <div class="shell home-section home-services section-divider">
             <section class="home-card home-service" aria-labelledby="kegs-heading">
                 {{ photo_placeholder(t('A wide shot of the keg area with a few keg labels visible.')) }}
                 <h2 id="kegs-heading">{{ t('Kegs & Special Orders') }}</h2>
@@ -95,11 +95,11 @@
                 {{ photo_placeholder(t('A wide shot of beverage cases staged for a business delivery or being loaded for one.')) }}
                 <h2 id="delivery-heading">{{ t('Business Delivery') }}</h2>
                 <p>{{ t('We deliver to local business accounts. Tell us about your business and what you need stocked to get started.') }}</p>
-                <a class="outline-button" href="{{ page_url('contact') }}#message-heading">{{ t('Ask about business delivery') }}</a>
+                <a class="outline-button" href="{{ page_url('wholesale') }}">{{ t('Explore wholesale delivery') }}</a>
             </section>
         </div>
 
-        <section class="shell home-section home-feature home-visit" id="visit" aria-labelledby="visit-heading">
+        <section class="shell home-section home-feature home-visit section-divider" id="visit" aria-labelledby="visit-heading">
             <div class="home-feature-copy">
                 <h2 id="visit-heading">{{ t('Plan Your Visit') }}</h2>
                 <p id="about">{{ t('Serving Riverhead and the North Fork since 1958.') }} <a class="home-about-link" href="{{ page_url('about') }}">{{ t('About Us') }}</a></p>
@@ -118,6 +118,8 @@
                     <a class="outline-button" href="{{ page_url('redemption_center') }}">{{ t('Redemption Center') }}</a>
                 </div>
             </div>
-            {{ photo_placeholder(t('A wide storefront photo showing the Riverhead Beverage sign and the front entrance.')) }}
+            <img class="home-visit-photo" src="{{ url_for('static', path='images/riverhead-storefront.jpg').path }}"
+                 alt="{{ t('Riverhead Beverage storefront with a blue roof, the store sign, and the front entrance.') }}"
+                 width="1394" height="434" loading="lazy">
         </section>
 {% endblock %}

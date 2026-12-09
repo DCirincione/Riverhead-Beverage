@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "photo_placeholder.html" import photo_placeholder with context %}
 
-{% macro sorting_options(material, key, photo_description) %}
+{% macro sorting_options(material, key, photo_description, photo=none) %}
     <button class="outline-button redemption-sorting-trigger" type="button"
             aria-haspopup="dialog" aria-controls="redemption-{{ key }}-sorting"
             aria-describedby="redemption-{{ key }}-heading">{{ t('View sorting options') }}</button>
@@ -13,7 +13,16 @@
             </form>
         </div>
         <div class="redemption-sorting-dialog-body">
+            {% if photo %}
+            {% set filename, width, height = photo %}
+            {% set photo_url = url_for('static', path='images/' ~ filename).path %}
+            <div class="redemption-sorting-photo">
+                <img src="{{ photo_url }}" alt="{{ t(photo_description) }}" width="{{ width }}" height="{{ height }}" loading="lazy">
+                <a href="{{ photo_url }}" target="_blank" rel="noopener noreferrer">{{ t('Open full-size guide (opens in a new tab)') }}</a>
+            </div>
+            {% else %}
             {{ photo_placeholder(t(photo_description)) }}
+            {% endif %}
             <div class="redemption-groups">
                 {% for group, brands in redemption_groups[material].items() %}
                 <details class="redemption-group">
@@ -90,7 +99,7 @@
             </section>
         </div>
 
-        <section class="redemption-sorting" id="sorting-guide" aria-labelledby="sorting-heading">
+        <section class="redemption-sorting section-divider" id="sorting-guide" aria-labelledby="sorting-heading">
             <h2 id="sorting-heading">{{ t('How to sort your returns') }}</h2>
             <p>{{ t('Separate plastic bottles, cans, and glass first. Then sort each material by the distributor or company that takes it back.') }}</p>
 
@@ -112,7 +121,7 @@
                         <ul>
                             <li>{{ t('All cans in a bag must be the same size and the same brand.') }}</li>
                         </ul>
-                        {{ sorting_options('Cans', 'cans', 'One sorting guide showing the can bags and which cans go in each bag, with every distributor and brand group labeled.') }}
+                        {{ sorting_options('Cans', 'cans', 'Beer and soda sorting sign with example brands grouped under Bud, Coors, Miller, Coke, Pepsi, and Canada Dry.', ('redemption-can-sorting.webp', 728, 968)) }}
                     </div>
                     <div class="redemption-option">
                         <h4 id="redemption-glass-heading">{{ t('Glass bottles') }}</h4>
@@ -126,15 +135,17 @@
             </section>
         </section>
 
-        <section class="redemption-donations" id="hannahs-cans-for-cancer" aria-labelledby="hannah-heading">
-            <div class="redemption-donation-copy">
-                <h2 id="hannah-heading">Hannah’s Cans for Cancer</h2>
-                <p><strong>{{ t('To donate, bring your rinsed-out returns to Riverhead Beverage and tell our staff they’re for Hannah.') }}</strong></p>
-                <p>{{ t('The idea started with a local newspaper article about a woman who recycled cans to raise money. Hannah and Colby already returned bottles and cans with Dave, and Hannah decided to use the deposits to help kids with cancer.') }}</p>
-                <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the') }} <a href="http://www.smilesforscott.com/">Smiles for Scott Foundation</a>.</p>
-                <p><a href="https://hannahpro.blogspot.com/">{{ t('Read more on Hannah’s blog') }}</a></p>
-            </div>
-            <img src="{{ url_for('static', path='images/hannah-cans-for-cancer.avif').path }}" alt="{{ t('Hannah smiling on a walkway by the water') }}" width="344" height="408" loading="lazy">
-        </section>
+        <div class="redemption-donations-divider section-divider">
+            <section class="redemption-donations" id="hannahs-cans-for-cancer" aria-labelledby="hannah-heading">
+                <div class="redemption-donation-copy">
+                    <h2 id="hannah-heading">Hannah’s Cans for Cancer</h2>
+                    <p><strong>{{ t('To donate, bring your rinsed-out returns to Riverhead Beverage and tell our staff they’re for Hannah.') }}</strong></p>
+                    <p>{{ t('The idea started with a local newspaper article about a woman who recycled cans to raise money. Hannah and Colby already returned bottles and cans with Dave, and Hannah decided to use the deposits to help kids with cancer.') }}</p>
+                    <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the') }} <a href="http://www.smilesforscott.com/">Smiles for Scott Foundation</a>.</p>
+                    <p><a href="https://hannahpro.blogspot.com/">{{ t('Read more on Hannah’s blog') }}</a></p>
+                </div>
+                <img src="{{ url_for('static', path='images/hannah-cans-for-cancer.avif').path }}" alt="{{ t('Hannah smiling on a walkway by the water') }}" width="344" height="408" loading="lazy">
+            </section>
+        </div>
     </div>
 {% endblock %}
