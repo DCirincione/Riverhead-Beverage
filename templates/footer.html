@@ -1,0 +1,54 @@
+<footer class="site-footer">
+    <div class="shell">
+        <div class="footer-layout">
+            <nav aria-labelledby="footer-links-heading">
+                <h2 id="footer-links-heading">{{ t('Quick Links') }}</h2>
+                <ul class="footer-links">
+                    {% for route, label in site_pages %}
+                    <li><a href="{{ page_url(route) }}">{{ t(label) }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <section aria-labelledby="footer-contact-heading">
+                <h2 id="footer-contact-heading">{{ t('Contact Info') }}</h2>
+                <address class="footer-address">
+                    {{ business.street }}<br>
+                    {{ business.locality }}<br>
+                    <a href="{{ business.phone_href }}">{{ business.phone }}</a><br>
+                    <a href="mailto:{{ business.email }}">{{ business.email }}</a>
+                </address>
+            </section>
+
+            <div class="footer-visit">
+                <section aria-labelledby="footer-hours-heading">
+                    <h2 id="footer-hours-heading">{{ t('Store Hours') }}</h2>
+                    <dl class="business-hours">
+                        {% for days, hours in business.hours.items() %}
+                        <dt>{{ t(days) }}</dt>
+                        <dd>{{ t(hours) }}</dd>
+                        {% endfor %}
+                    </dl>
+                </section>
+
+                <section aria-labelledby="footer-social-heading">
+                    <h2 id="footer-social-heading">{{ t('Follow Us') }}</h2>
+                    <ul class="footer-social">
+                        {% for name, url in social_links.items() if url %}
+                        <li>
+                            <a href="{{ url }}" target="_blank" rel="noopener noreferrer">
+                                <img src="{{ url_for('static', path='images/' ~ (name | lower) ~ '.svg').path }}" alt="{{ name }}" width="24" height="24">
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© Riverhead Beverage</p>
+            <p>{{ t('Privacy & Cookies') }} <span>{{ t('(coming soon)') }}</span></p>
+        </div>
+    </div>
+</footer>

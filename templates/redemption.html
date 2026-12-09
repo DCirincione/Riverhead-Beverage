@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('Redemption Center') }} | Riverhead Beverage{% endblock %}
+{% block description %}{{ t('Find redemption hours, see examples of accepted returns, and learn how to donate your returns to Hannah’s Cans for Cancer.') }}{% endblock %}
+
+{% block content %}
+    <div class="shell redemption-page">
+        <h1>{{ t('Redemption Center') }}</h1>
+        <div class="redemption-layout">
+            <section class="redemption-hours" aria-labelledby="redemption-hours-heading">
+                <h2 id="redemption-hours-heading">{{ t('Redemption Hours') }}</h2>
+                <dl class="business-hours">
+                    {% for days, hours in redemption_hours.items() %}
+                    <dt>{{ t(days) }}</dt>
+                    <dd>{{ t(hours) }}</dd>
+                    {% endfor %}
+                </dl>
+                <a class="outline-button" href="{{ page_url('contact') }}#map-heading">{{ t('Get directions') }}</a>
+            </section>
+
+            <section class="redemption-returns" aria-labelledby="returns-heading">
+                <h2 id="returns-heading">{{ t('Where to bring your returns') }}</h2>
+                <p>{{ t('We provide bags and boxes so you can separate your cans, plastic bottles, and glass bottles.') }}</p>
+                <div class="redemption-options">
+                    <div class="redemption-option">
+                        <h3>{{ t('Small returns') }}</h3>
+                        <p>{{ t('Use the') }} <strong>{{ t('front entrance') }}</strong>. {{ t('You can sort your empties inside.') }}</p>
+                    </div>
+                    <div class="redemption-option">
+                        <h3>{{ t('Large returns') }}</h3>
+                        <p>{{ t('Use the') }} <strong>{{ t('back entrance') }}</strong>. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="redemption-accepted" aria-labelledby="accepted-heading">
+            <h2 id="accepted-heading">{{ t('What we accept') }}</h2>
+            <p>{{ t('We take back returns from a wide range of distributors and brands. Here are some examples.') }}</p>
+            <dl class="redemption-examples">
+                <div>
+                    <dt>{{ t('Distributors') }}</dt>
+                    <dd>{{ t('Claire Rose, Manhattan Distributors, and Boening.') }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('Soda, seltzer, and energy drinks') }}</dt>
+                    <dd>{{ t('Coke, Pepsi, Canada Dry, Polar, Red Bull, and Monster.') }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('Bottled water') }}</dt>
+                    <dd>{{ t('Poland Spring, Wellsley Farms, and Kirkland.') }}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="redemption-donations" id="hannahs-cans-for-cancer" aria-labelledby="hannah-heading">
+            <div class="redemption-donation-copy">
+                <h2 id="hannah-heading">Hannah’s Cans for Cancer</h2>
+                <p><strong>{{ t('To donate, bring your rinsed-out returns to Riverhead Beverage and tell our staff they’re for Hannah.') }}</strong></p>
+                <p>{{ t('The idea started with a local newspaper article about a woman who recycled cans to raise money. Hannah and Colby already returned bottles and cans with Dave, and Hannah decided to use the deposits to help kids with cancer.') }}</p>
+                <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the') }} <a href="http://www.smilesforscott.com/">Smiles for Scott Foundation</a>.</p>
+                <p><a href="https://hannahpro.blogspot.com/">{{ t('Read more on Hannah’s blog') }}</a></p>
+            </div>
+            <img src="{{ url_for('static', path='images/hannah-cans-for-cancer.avif').path }}" alt="{{ t('Hannah smiling on a walkway by the water') }}" width="344" height="408" loading="lazy">
+        </section>
+    </div>
+{% endblock %}

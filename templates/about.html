@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('About Us') }} | Riverhead Beverage{% endblock %}
+{% block description %}{{ t('Learn about Riverhead Beverage, serving the Riverhead area and the North Fork for over 60 years.') }}{% endblock %}
+
+{% block content %}
+    <article class="shell about-page">
+        <h1>{{ t('About Us') }}</h1>
+        <div class="about-copy">
+            <p>{{ t("Here at Riverhead Beverage, we've been servicing the Riverhead area and the North Fork since 1958. Our staff and store provide a family friendly atmosphere, and all the expertise you'll need when selecting your favorite craft, domestic or imported beer, wine coolers, water, sports drinks, sodas, or specialty beverages.") }}</p>
+            <p>{{ t("At Riverhead Beverage you'll get the service that you need! Whether you're looking for a rare bottle, a home or wholesale delivery, keg service or any other of your beverage related needs. Our store is handicap accessible, and our staff will gladly perform carry-out service upon request!") }}</p>
+            <p>{{ t("With over 500 unique varieties of craft beer, and the best redemption center in New York State, and a wide selection of popular brands, you'll find something you like- So come on down!") }}</p>
+        </div>
+    </article>
+{% endblock %}

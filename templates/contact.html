@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('Contact') }} | Riverhead Beverage{% endblock %}
+{% block description %}{{ t('Contact Riverhead Beverage, find store hours, and get directions to 998 Osborn Ave in Riverhead, NY.') }}{% endblock %}
+
+{% block head %}
+    <script src="{{ url_for('static', path='contact.js').path }}" defer></script>
+{% endblock %}
+
+{% block content %}
+    {% set address = (business.street ~ ", " ~ business.locality) | urlencode %}
+    <div class="shell contact-page">
+        <h1>{{ t('Contact') }}</h1>
+
+        <div class="contact-layout">
+            <section class="contact-form-panel" aria-labelledby="message-heading">
+                <h2 id="message-heading">{{ t('Send us a message') }}</h2>
+                <form class="contact-form" action="mailto:{{ business.email }}" method="post" data-contact-form
+                      data-subject="{{ t('Riverhead Beverage website inquiry') }}"
+                      data-name-label="{{ t('Name') }}" data-email-label="{{ t('Email') }}" data-phone-label="{{ t('Phone') }}"
+                      data-required-message="{{ t('Please fill out this field.') }}"
+                      data-email-error="{{ t('Enter a valid email address.') }}">
+                    <label for="first-name">
+                        {{ t('First Name') }}
+                        <input id="first-name" name="first_name" autocomplete="given-name" required>
+                    </label>
+                    <label for="last-name">
+                        {{ t('Last Name') }}
+                        <input id="last-name" name="last_name" autocomplete="family-name" required>
+                    </label>
+                    <label for="phone">
+                        {{ t('Phone Number') }} <span class="field-note">{{ t('(optional)') }}</span>
+                        <input id="phone" name="phone" type="tel" autocomplete="tel">
+                    </label>
+                    <label for="email">
+                        {{ t('Email') }}
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label for="message" class="contact-full-width">
+                        {{ t('Message') }}
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </label>
+                    <div class="contact-form-actions contact-full-width">
+                        <button class="button" type="submit" aria-describedby="draft-help" disabled>{{ t('Open email draft') }}</button>
+                        <p id="draft-help">{{ t('Review and send your message in your email app.') }}</p>
+                        <noscript><p>{{ t('You can email us directly at') }} <a href="mailto:{{ business.email }}">{{ business.email }}</a>.</p></noscript>
+                    </div>
+                </form>
+            </section>
+
+            <section class="contact-details-panel" aria-labelledby="details-heading">
+                <h2 id="details-heading">Riverhead Beverage</h2>
+                <dl class="contact-details">
+                    <dt>{{ t('Address') }}</dt>
+                    <dd>{{ business.street }}<br>{{ business.locality }}</dd>
+                    <dt>{{ t('Phone') }}</dt>
+                    <dd><a href="{{ business.phone_href }}">{{ business.phone }}</a></dd>
+                    <dt>{{ t('Email') }}</dt>
+                    <dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>
+                    <dt>{{ t('Business Hours') }}</dt>
+                    <dd>
+                        <dl class="business-hours">
+                            {% for days, hours in business.hours.items() %}
+                            <dt>{{ t(days) }}</dt>
+                            <dd>{{ t(hours) }}</dd>
+                            {% endfor %}
+                        </dl>
+                    </dd>
+                </dl>
+                <ul class="social-links" aria-label="{{ t('Social media') }}">
+                    {% for name, url in social_links.items() %}
+                    <li>
+                        {% if url %}
+                        <a class="outline-button" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
+                        {% else %}
+                        <span>{{ name }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+
+        <section class="contact-map" aria-labelledby="map-heading">
+            <div class="contact-map-header">
+                <h2 id="map-heading">{{ t('Find us') }}</h2>
+                <ul class="map-links" aria-label="{{ t('Get directions') }}">
+                    <li><a class="outline-button" href="https://maps.apple.com/directions?destination={{ address }}" target="_blank" rel="noopener noreferrer">Apple Maps</a></li>
+                    <li><a class="outline-button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ address }}&amp;destination_place_id=ChIJk1zLOcaK6IkRmGtqXmVv9g4" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+                </ul>
+            </div>
+            <iframe
+                title="{{ t('Map of Riverhead Beverage at %(street)s, %(locality)s') | format(street=business.street, locality=business.locality) }}"
+                src="https://www.google.com/maps?output=embed&amp;q=Riverhead%20Beverage%2C%20{{ address }}"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+            ></iframe>
+        </section>
+    </div>
+{% endblock %}

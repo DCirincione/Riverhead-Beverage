@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+        <section class="hero-band" aria-labelledby="welcome-title">
+            <div class="shell hero">
+                <div class="hero-content">
+                    <h1 id="welcome-title">{{ t('Good drinks.') }}<br><span>{{ t('Good company.') }}</span></h1>
+                    <p>{{ t('Welcome to Riverhead Beverage. From stocking the fridge to getting ready for a gathering, we’re glad you’re here.') }}</p>
+                    <a class="button" href="{{ page_url('about') }}">{{ t('About Us') }}</a>
+                </div>
+                <div class="hero-media">
+                    <img src="{{ url_for('static', path='images/beverages-on-ice.webp').path }}" alt="{{ t('Chilled bottles and a can nestled in ice') }}" width="1440" height="960" fetchpriority="high">
+                </div>
+            </div>
+            <a class="hero-scroll" href="#about" aria-label="{{ t('Scroll to About Us') }}">
+                <span aria-hidden="true">↓</span>
+            </a>
+        </section>
+
+        <div class="shell info-layout">
+            <section id="about" aria-labelledby="about-title" tabindex="-1">
+                <h2 id="about-title">{{ t('About Us') }}</h2>
+                <p>{{ t('Riverhead Beverage is a beverage business for the everyday and the occasions worth getting together for.') }}</p>
+            </section>
+            <section id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">{{ t('Contact') }}</h2>
+                <p><a href="{{ page_url('contact') }}">{{ t('View our hours, get directions, or send us a message.') }}</a></p>
+            </section>
+        </div>
+{% endblock %}

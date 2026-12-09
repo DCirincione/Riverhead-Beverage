@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block description %}{{ t('Welcome to Riverhead Beverage. Learn about us and find contact information.') }}{% endblock %}">
+    <meta name="theme-color" content="#ffffff">
+    <title>{% block title %}Riverhead Beverage{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='images/riverhead-beverage.png').path }}">
+    <script src="{{ url_for('static', path='accessibility.js').path }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main">{{ t('Skip to content') }}</a>
+
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="{{ page_url('homepage') }}" aria-label="{{ t('Riverhead Beverage home') }}">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="{{ url_for('static', path='images/riverhead-beverage.png').path }}" alt="" width="447" height="447">
+                </span>
+                <span class="brand-name">Riverhead Beverage</span>
+            </a>
+            <nav aria-label="{{ t('Main navigation') }}">
+                <ul class="nav-list">
+                    {% for route, label in site_pages %}
+                    <li><a href="{{ page_url(route) }}"{% if page == route %} aria-current="page"{% endif %}>{{ t(label) }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <button class="outline-button accessibility-trigger" type="button" aria-label="{{ t('Accessibility settings') }}" title="{{ t('Accessibility settings') }}" aria-expanded="false" aria-controls="accessibility-settings" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="4.75" r="1.75"/>
+            <path d="m4.5 9 7.5 2 7.5-2M12 11v3m0 0-4.5 6.25M12 14l4.5 6.25"/>
+        </svg>
+    </button>
+
+    <section class="accessibility-panel" id="accessibility-settings" aria-labelledby="accessibility-title" hidden>
+        <form class="accessibility-form">
+            <div class="accessibility-panel-header">
+                <h2 id="accessibility-title" tabindex="-1">{{ t('Accessibility') }}</h2>
+                <button class="outline-button accessibility-close" type="button">{{ t('Close') }}</button>
+            </div>
+            {% set other_language = 'es' if language == 'en' else 'en' %}
+            <div class="accessibility-setting" role="group" aria-labelledby="accessibility-language-label">
+                <span id="accessibility-language-label">{{ t('Language') }}</span>
+                <a class="outline-button language-switch" href="{{ page_url(page, other_language) }}" lang="{{ other_language }}" hreflang="{{ other_language }}">{{ 'Español' if other_language == 'es' else 'English' }}</a>
+            </div>
+            <div class="accessibility-setting" role="group" aria-labelledby="accessibility-text-size-label">
+                <span id="accessibility-text-size-label">{{ t('Text size') }}</span>
+                <div class="text-size-stepper">
+                    <button class="outline-button text-size-step" type="button" aria-label="{{ t('Decrease text size') }}" aria-disabled="true" data-text-step="-1">−</button>
+                    <output name="textSize">100%</output>
+                    <button class="outline-button text-size-step" type="button" aria-label="{{ t('Increase text size') }}" aria-disabled="false" data-text-step="1">+</button>
+                </div>
+            </div>
+            <label class="accessibility-checkbox"><input type="checkbox" name="highContrast"> {{ t('High contrast') }}</label>
+            <label class="accessibility-checkbox"><input type="checkbox" name="highlightLinks"> {{ t('Highlight links') }}</label>
+            <label class="accessibility-checkbox"><input type="checkbox" name="reduceMotion"> {{ t('Reduce motion') }}</label>
+            <button class="outline-button accessibility-reset" type="button">{{ t('Reset settings') }}</button>
+        </form>
+    </section>
+
+    <main id="main" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include "footer.html" %}
+</body>
+</html>
