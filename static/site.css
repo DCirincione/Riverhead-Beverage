@@ -515,10 +515,14 @@ button,
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.home-card {
+.home-card,
+.home-service {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+}
+
+.home-card {
     padding: clamp(0.875rem, 2vw, 1.5rem);
     border: 1px solid var(--line);
     border-radius: 1.5rem;
@@ -886,8 +890,7 @@ button,
     margin-block-start: 0.5rem;
 }
 
-.wholesale-area,
-.wholesale-service {
+.wholesale-area {
     padding: clamp(1rem, 3vw, 1.75rem);
     border: 1px solid var(--line);
     border-radius: 1.5rem;
@@ -908,11 +911,50 @@ button,
     font-size: 1.125rem;
 }
 
+.service-band {
+    --service-gap: clamp(1.5rem, 4vw, 4rem);
+    --service-divider: color-mix(in srgb, var(--gold) 42%, var(--navy));
+    --link-highlight: var(--gold);
+    border-block: 1px solid var(--gold);
+    background: var(--navy);
+    color: var(--white);
+}
+
+.home-service h2,
+.wholesale-service h3 {
+    color: var(--gold);
+}
+
+.home-service > a:focus-visible {
+    outline-color: var(--gold);
+}
+
 .wholesale-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1.25rem;
     margin-block-start: 1.25rem;
+}
+
+.wholesale-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-services,
+.wholesale-service-grid {
+    gap: var(--service-gap);
+}
+
+.service-band :is(.home-service + .home-service, .wholesale-service + .wholesale-service) {
+    position: relative;
+}
+
+.service-band :is(.home-service + .home-service, .wholesale-service + .wholesale-service)::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--service-gap) / -2);
+    border-inline-start: 1px solid var(--service-divider);
 }
 
 .wholesale-photo {
@@ -990,20 +1032,6 @@ button,
     font-size: 1.125rem;
 }
 
-.redemption-option .photo-placeholder {
-    margin-top: auto;
-}
-
-.redemption-option ul {
-    margin: 0;
-    padding-inline-start: 1.25em;
-    line-height: 1.6;
-}
-
-.redemption-option li + li {
-    margin-top: 0.45rem;
-}
-
 .redemption-page p {
     line-height: 1.6;
 }
@@ -1020,6 +1048,10 @@ button,
 .wholesale-section {
     margin-block-start: clamp(1.25rem, 3vw, 2.25rem);
     padding-block-start: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.wholesale-section.service-band {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .redemption-packing h3 {
@@ -1042,10 +1074,29 @@ button,
     font-size: 1.35rem;
 }
 
-.redemption-packing-count {
+.redemption-packing-limits {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.redemption-packing-limits > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.15rem 0.75rem;
+    padding-block: 0.35rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.redemption-packing-limits dd {
+    margin: 0;
     color: var(--blue);
-    font-size: 1.25rem;
     font-weight: 700;
+}
+
+.redemption-packing-rule {
+    font-size: 0.9375rem;
 }
 
 .redemption-groups {
@@ -1105,7 +1156,7 @@ button,
 
 .redemption-sorting-dialog {
     --dialog-padding: clamp(0.75rem, 3vw, 1.5rem);
-    width: min(52rem, calc(100% - 1.5rem));
+    width: min(59rem, calc(100% - 1.5rem));
     max-height: calc(100% - 1.5rem);
     padding: 0;
     border: 1px solid var(--line);
@@ -1131,16 +1182,26 @@ button,
     justify-content: space-between;
     gap: 0.5rem 1rem;
     padding: var(--dialog-padding);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--gold);
+    background: var(--navy);
+    color: var(--white);
 }
 
-.redemption-sorting-dialog-header h4 {
-    font-size: 1.25rem;
+.redemption-option .redemption-sorting-dialog-header h4 {
+    color: var(--white);
+    font: 400 1.75rem/1.1 Georgia, serif;
 }
 
 .redemption-sorting-dialog-body {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+}
+
+.redemption-sorting-workspace {
+    display: grid;
+    min-width: 0;
     grid-auto-rows: max-content;
     align-content: start;
     align-items: start;
@@ -1150,18 +1211,196 @@ button,
     overscroll-behavior: contain;
 }
 
-.redemption-sorting-photo {
-    display: grid;
-    gap: 0.5rem;
-    color: var(--blue);
-    cursor: zoom-in;
+.redemption-brand-search {
+    flex: 1 0 100%;
+    font-size: 0.9375rem;
+    font-weight: 650;
 }
 
-.redemption-sorting-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.75rem;
+.redemption-plan-jump {
+    display: none;
+}
+
+.redemption-dialog-packing {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--pale-blue);
+}
+
+.redemption-sorting-browse[hidden] {
+    display: none;
+}
+
+.redemption-dialog-packing .redemption-packing-rule {
+    margin-block-start: 0.65rem;
+}
+
+.redemption-search-announcement {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.redemption-search-status {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.redemption-brand-results {
+    display: grid;
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.redemption-brand-results li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.redemption-brand-description {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.redemption-brand-description > span {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.redemption-brand-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    padding: 0.35em 0.85em;
+    max-width: 100%;
+    border: 1px solid var(--blue);
+    background: var(--pale-blue);
+    color: var(--blue);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 750;
+    text-align: start;
+    cursor: pointer;
+}
+
+.redemption-brand-add::before {
+    content: '+' / '';
+}
+
+.redemption-brand-add[aria-pressed="true"] {
+    border-color: var(--deep-gold);
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.redemption-brand-add[aria-pressed="true"]::before {
+    content: '✓' / '';
+}
+
+.redemption-brand-add:hover {
+    border-color: var(--navy);
+}
+
+.redemption-sorting-plan {
+    min-width: 0;
+    padding: var(--dialog-padding);
+    border-inline-start: 1px solid var(--line);
+    background: var(--pale-blue);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.redemption-plan-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.65rem;
+}
+
+.redemption-plan-header h5 {
+    margin: 0;
+    font: 400 1.5rem/1.1 Georgia, serif;
+}
+
+.redemption-plan-clear {
+    min-height: 44px;
+    padding: 0.35em 0.55em;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--blue);
+    font: inherit;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.redemption-plan-empty,
+.redemption-plan-rule {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.redemption-plan-groups {
+    margin-block-start: 0.75rem;
+}
+
+.redemption-plan-group {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--line);
+}
+
+.redemption-plan-group h6 {
+    margin: 0;
+    color: var(--blue);
+    font-size: 1rem;
+}
+
+.redemption-plan-instruction {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.redemption-plan-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.redemption-plan-group button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--blue);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.redemption-plan-group button:hover {
+    border-color: var(--blue);
+}
+
+.redemption-sorting-poster {
+    justify-self: start;
 }
 
 .redemption-guide-viewer {
@@ -1227,10 +1466,50 @@ button,
     padding: 0.75rem;
 }
 
-.redemption-option .redemption-group-content ul,
-.redemption-option .redemption-single-brands ul {
-    margin: 0.5rem 0 0;
-    padding-inline-start: 1.25em;
+.redemption-browse-brand-list {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.redemption-browse-brand-list > li + li {
+    border-block-start: 1px solid var(--line);
+}
+
+.redemption-browse-brand {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.redemption-browse-brand::after {
+    content: '+' / '';
+    flex: none;
+    color: var(--blue);
+    font-weight: 750;
+}
+
+.redemption-browse-brand:hover {
+    background: var(--pale-blue);
+}
+
+.redemption-browse-brand[aria-pressed="true"] {
+    background: var(--cream);
+}
+
+.redemption-browse-brand[aria-pressed="true"]::after {
+    content: '✓' / '';
 }
 
 .redemption-group-status {
@@ -1254,8 +1533,9 @@ button,
 
 .redemption-donations img {
     display: block;
+    place-self: center;
     width: 100%;
-    max-width: 344px;
+    max-width: 323px;
     height: auto;
     border-radius: 1rem;
 }
@@ -1295,7 +1575,8 @@ button,
     font-weight: 400;
 }
 
-.contact-form :is(input, textarea) {
+.contact-form :is(input, select, textarea),
+.redemption-brand-search input {
     display: block;
     width: 100%;
     min-height: 2.75rem;
@@ -1308,9 +1589,15 @@ button,
     font: 400 1rem / 1.45 system-ui, sans-serif;
 }
 
-.contact-form :is(input, textarea):focus-visible {
+.contact-form :is(input, select, textarea):focus-visible,
+.redemption-brand-search input:focus-visible {
     outline-color: var(--blue);
     outline-offset: 2px;
+}
+
+.redemption-brand-search input:focus-visible,
+.redemption-sorting-dialog-header form button:focus-visible {
+    outline-color: var(--gold);
 }
 
 .contact-form textarea {
@@ -1541,12 +1828,20 @@ button,
 @media (max-width: 52rem) {
     .hero,
     .home-services,
+    .wholesale-service-grid,
     .home-feature,
     .redemption-layout,
     .redemption-donations,
     .contact-layout,
     .wholesale-intro {
         grid-template-columns: 1fr;
+    }
+
+    .service-band :is(.home-service + .home-service, .wholesale-service + .wholesale-service)::before {
+        inset-block: calc(var(--service-gap) / -2) auto;
+        inset-inline: 0;
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--service-divider);
     }
 
     .redemption-layout {
@@ -1561,8 +1856,60 @@ button,
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .redemption-sorting-dialog {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .redemption-sorting-dialog-header {
+        padding-block-start: max(var(--dialog-padding), env(safe-area-inset-top));
+    }
+
     .redemption-sorting-dialog-body {
-        grid-template-columns: minmax(0, 1fr);
+        display: block;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .redemption-sorting-workspace,
+    .redemption-sorting-plan {
+        overflow: visible;
+    }
+
+    .redemption-sorting-plan {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--line);
+        padding-block-end: max(var(--dialog-padding), env(safe-area-inset-bottom));
+    }
+
+    .redemption-sorting-plan[data-empty] {
+        display: none;
+    }
+
+    .redemption-plan-jump:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.3em 0.85em;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: var(--navy);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 750;
+        cursor: pointer;
+    }
+
+    .redemption-plan-jump:focus-visible {
+        outline-color: var(--gold);
     }
 
     .hero-band {

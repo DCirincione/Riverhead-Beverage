@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "photo_placeholder.html" import photo_placeholder with context %}
 
 {% set redemption_hours = {
     'Monday–Saturday': '9 AM–5 PM',
@@ -8,7 +7,7 @@
 
 {% set glass_groups = {
     'Claire Rose': [
-        'Amstel', 'Blue Point', 'Breckenridge', 'Bud Ice', 'Bud Light Seltzer', 'Budlight',
+        'Amstel', 'Blue Point', 'Breckenridge', 'Bud Ice', 'Bud Light Seltzer', 'Bud Light',
         'Budweiser', 'Busch', 'Colt 45', 'Franziskaner', 'Goose Island', 'Great South Bay',
         'Greenport', 'Harpoon', 'Kona', 'Landshark', 'Long Ireland', 'Michelob', 'Natty Daddy',
         'Natural Ice', 'Natural Light', 'Odouls', 'Old Milwaukee', 'Omission', 'Redbridge',
@@ -36,7 +35,44 @@
     'Cans': ['Red Bull', 'Monster', 'Polar'],
 } %}
 
-{% macro sorting_options(material, key, image_height) %}
+{% set packing_guides = {
+    'Plastic bottles': {
+        'key': 'plastic', 'poster_height': 1389,
+        'limits': [('Water bottles', 144), ('2-liter bottles', 40), ('8 oz bottles', 350), ('1-liter bottles', 65)],
+        'rule': 'All bottles in a bag must be the same size.',
+    },
+    'Cans': {
+        'key': 'cans', 'poster_height': 2656,
+        'limits': [('Standard cans', 240), ('Tallboy cans', 120)],
+        'rule': 'All cans in a bag must be the same size and the same brand.',
+    },
+    'Glass bottles': {
+        'key': 'glass', 'poster_height': 1684,
+        'limits': [('Glass bottles', 24)],
+        'rule': 'Place glass bottles in boxes, grouped by who takes them back.',
+    },
+} %}
+
+{% macro packing_summary(material, guide) %}
+    {% set count_label = '%(count)s per box' if material == 'Glass bottles' else '%(count)s per bag' %}
+    <dl class="redemption-packing-limits">
+        {% for label, count in guide.limits %}
+        <div><dt>{{ t(label) }}</dt><dd>{{ t(count_label) | format(count=count) }}</dd></div>
+        {% endfor %}
+    </dl>
+    <p class="redemption-packing-rule">{{ t(guide.rule) }}</p>
+{% endmacro %}
+
+{% macro brand_list(brands) %}
+    <ul class="redemption-browse-brand-list" role="list">
+        {% for brand in brands %}
+        <li><button class="redemption-browse-brand" type="button" aria-pressed="false">{{ brand }}</button></li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
+{% macro sorting_options(material, guide) %}
+    {% set key = guide.key %}
     <button class="outline-button redemption-sorting-trigger" type="button"
             aria-haspopup="dialog" aria-controls="redemption-{{ key }}-sorting"
             aria-describedby="redemption-{{ key }}-heading">{{ t('View sorting options') }}</button>
@@ -46,47 +82,64 @@
             <form method="dialog">
                 <button class="outline-button" type="submit" autofocus>{{ t('Close') }}</button>
             </form>
+            <label class="redemption-brand-search" hidden>
+                {{ t('Search by brand') }}
+                <input type="search" autocomplete="off" spellcheck="false" aria-controls="redemption-{{ key }}-results redemption-{{ key }}-plan">
+            </label>
+            <button class="redemption-plan-jump" type="button" hidden aria-controls="redemption-{{ key }}-plan"
+                    data-label="{{ t('View plan (%(count)s)') }}"></button>
         </div>
         <div class="redemption-sorting-dialog-body">
-            {% set guide_url = url_for('static', path='images/redemption-' ~ key ~ '-guide.webp').path %}
-            <a class="redemption-sorting-photo" href="{{ guide_url }}" target="_blank" rel="noopener noreferrer"
-               aria-haspopup="dialog" aria-controls="redemption-guide-viewer" aria-labelledby="redemption-{{ key }}-view-guide">
-                <span id="redemption-{{ key }}-view-guide">{{ t('View guide full screen') }}</span>
-                <img src="{{ guide_url }}" alt="{{ t('Illustrated sorting guide with brand labels inside each bag or box.') }}"
-                     width="1280" height="{{ image_height }}" loading="lazy">
-            </a>
-            <div class="redemption-groups">
-                {% for group, brands in redemption_groups[material].items() %}
-                <details class="redemption-group">
-                    <summary>{{ group }}</summary>
-                    <div class="redemption-group-content">
-                        {% if brands %}
-                        <div>
-                            <p><strong>{{ t('Examples') }}</strong></p>
-                            <ul>
-                                {% for brand in brands %}
-                                <li>{{ brand }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% else %}
-                        <p class="redemption-group-status">{{ t('Container list pending.') }}</p>
-                        {% endif %}
-                    </div>
-                </details>
-                {% endfor %}
-                {% if material in single_brands %}
-                <div class="redemption-single-brands">
-                    <h4>{{ t('Single-brand returns') }}</h4>
-                    <p>{{ t('Bag each of these brands separately.') }}</p>
-                    <ul>
-                        {% for brand in single_brands[material] %}
-                        <li>{{ brand }}</li>
-                        {% endfor %}
-                    </ul>
+            <p class="redemption-search-announcement" role="status"></p>
+            <div class="redemption-sorting-workspace">
+                <div class="redemption-search-results" id="redemption-{{ key }}-results" hidden
+                     data-group-label="{{ t('%(group)s group') }}" data-bag-separately="{{ t('Bag separately') }}"
+                     data-add="{{ t('Add') }}" data-added="{{ t('Added') }}" data-select="{{ t('Select %(brand)s (%(destination)s)') }}"
+                     data-match-count="{{ t('Matching brands (%(count)s)') }}" data-no-matches="{{ t('No matching brands found.') }}">
+                    <p class="redemption-search-status"></p>
+                    <ul class="redemption-brand-results"></ul>
                 </div>
-                {% endif %}
+                <div class="redemption-dialog-packing">{{ packing_summary(material, guide) }}</div>
+                <div class="redemption-groups redemption-sorting-browse">
+                    {% for group, brands in redemption_groups[material].items() %}
+                    <details class="redemption-group">
+                        <summary>{{ group }}</summary>
+                        <div class="redemption-group-content">
+                            {% if brands %}
+                            <p><strong>{{ t('Brands') }}</strong></p>
+                            {{ brand_list(brands) }}
+                            {% else %}
+                            <p class="redemption-group-status">{{ t('Container list pending.') }}</p>
+                            {% endif %}
+                        </div>
+                    </details>
+                    {% endfor %}
+                    {% if material in single_brands %}
+                    <div class="redemption-single-brands">
+                        <h4>{{ t('Single-brand returns') }}</h4>
+                        <p>{{ t('Bag each of these brands separately.') }}</p>
+                        {{ brand_list(single_brands[material]) }}
+                    </div>
+                    {% endif %}
+                </div>
+                <a class="outline-button redemption-sorting-poster" href="{{ url_for('static', path='images/redemption-' ~ key ~ '-guide.webp').path }}"
+                   target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="redemption-guide-viewer"
+                   data-image-height="{{ guide.poster_height }}" data-image-alt="{{ t('Illustrated sorting guide with brand labels inside each bag or box.') }}">{{ t('View sorting poster') }}</a>
             </div>
+            <section class="redemption-sorting-plan" id="redemption-{{ key }}-plan" data-empty
+                     aria-labelledby="redemption-{{ key }}-plan-heading"
+                     data-together="{{ t('Box together') if key == 'glass' else t('Bag together by size') }}"
+                     data-separate="{{ t('Box separately') if key == 'glass' else t('Bag separately') }}"
+                     data-each-brand="{{ t('Bag each brand separately') if key == 'cans' else '' }}"
+                     data-selected-count="{{ t('Selected brands (%(count)s)') }}" data-remove="{{ t('Remove %(brand)s') }}">
+                <div class="redemption-plan-header">
+                    <h5 id="redemption-{{ key }}-plan-heading" tabindex="-1">{{ t('Your sorting plan') }}</h5>
+                    <button class="redemption-plan-clear" type="button" hidden>{{ t('Clear selections') }}</button>
+                </div>
+                <p class="redemption-plan-empty">{{ t('Search or browse for brands to start your plan.') }}</p>
+                <p class="redemption-plan-rule" hidden>{{ t(guide.rule) }}</p>
+                <div class="redemption-plan-groups"></div>
+            </section>
         </div>
     </dialog>
 {% endmacro %}
@@ -119,13 +172,11 @@
                 <div class="redemption-options">
                     <div class="redemption-option">
                         <h3>{{ t('Small returns') }}</h3>
-                        <p>{{ t('Use the') }} <strong>{{ t('front entrance') }}</strong>. {{ t('You can sort your empties inside.') }}</p>
-                        {{ photo_placeholder(t('A photo of the front entrance customers use for small returns.')) }}
+                        <p>{{ t('Use the') }} {{ t('front entrance') }}. {{ t('You can sort your empties inside.') }}</p>
                     </div>
                     <div class="redemption-option">
                         <h3>{{ t('Large returns') }}</h3>
-                        <p>{{ t('Use the') }} <strong>{{ t('back entrance') }}</strong>. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
-                        {{ photo_placeholder(t('A wide photo showing the back entrance and where customers can sort or drop off large returns.')) }}
+                        <p>{{ t('Use the') }} {{ t('back entrance') }}. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
                     </div>
                 </div>
             </section>
@@ -139,30 +190,13 @@
                 <h3 id="at-home-heading">{{ t('How to pack your returns') }}</h3>
                 <p>{{ t('Use separate bags for plastic bottles and cans. We provide clear bags if you want to sort and bag your empties at home.') }}</p>
                 <div class="redemption-options redemption-packing-options">
+                    {% for material, guide in packing_guides.items() %}
                     <div class="redemption-option">
-                        <h4 id="redemption-plastic-heading">{{ t('Plastic bottles') }}</h4>
-                        <p class="redemption-packing-count">{{ t('144 water bottles per bag.') }}</p>
-                        <ul>
-                            <li>{{ t('All bottles in a bag must be the same size.') }}</li>
-                        </ul>
-                        {{ sorting_options('Plastic bottles', 'plastic', 1272) }}
+                        <h4 id="redemption-{{ guide.key }}-heading">{{ t(material) }}</h4>
+                        {{ packing_summary(material, guide) }}
+                        {{ sorting_options(material, guide) }}
                     </div>
-                    <div class="redemption-option">
-                        <h4 id="redemption-cans-heading">{{ t('Cans') }}</h4>
-                        <p class="redemption-packing-count">{{ t('240 cans per bag.') }}</p>
-                        <ul>
-                            <li>{{ t('All cans in a bag must be the same size and the same brand.') }}</li>
-                        </ul>
-                        {{ sorting_options('Cans', 'cans', 2599) }}
-                    </div>
-                    <div class="redemption-option">
-                        <h4 id="redemption-glass-heading">{{ t('Glass bottles') }}</h4>
-                        <p class="redemption-packing-count">{{ t('24 glass bottles per box.') }}</p>
-                        <ul>
-                            <li>{{ t('Place glass bottles in boxes, grouped by who takes them back.') }}</li>
-                        </ul>
-                        {{ sorting_options('Glass bottles', 'glass', 1684) }}
-                    </div>
+                    {% endfor %}
                 </div>
             </section>
         </section>
@@ -176,7 +210,8 @@
                     <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the Smiles for Scott Foundation.') }}</p>
                     <p><a href="https://www.facebook.com/HannahsCansForCancer" target="_blank" rel="noopener noreferrer">{{ t('Read more on Hannah’s Facebook page') }}</a></p>
                 </div>
-                <img src="{{ url_for('static', path='images/hannah-cans-for-cancer.avif').path }}" alt="{{ t('Hannah smiling on a walkway by the water') }}" width="344" height="408" loading="lazy">
+                <img src="{{ url_for('static', path='images/hannah-cans-for-cancer-logo.jpg').path }}"
+                     alt="{{ t('Hannah’s Cans for Cancer logo') }}" width="323" height="140" loading="lazy">
             </section>
         </div>
         <dialog class="redemption-guide-viewer" id="redemption-guide-viewer" aria-label="{{ t('Full-screen sorting guide') }}">

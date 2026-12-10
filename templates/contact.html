@@ -9,6 +9,12 @@
 
 {% block content %}
     {% set address = (business.street ~ ", " ~ business.locality) | urlencode %}
+    {% set topics = {
+        'keg': 'Keg and Special Orders',
+        'wholesale': 'Wholesale and Delivery',
+        'other': 'Other',
+    } %}
+    {% set selected_topic = request.query_params.get('topic') %}
     <div class="shell contact-page">
         <h1>{{ t('Contact') }}</h1>
 
@@ -35,6 +41,15 @@
                     <label for="email">
                         {{ t('Email') }}
                         <input id="email" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label for="topic" class="contact-full-width">
+                        {{ t('What can we help you with?') }} <span class="field-note">{{ t('(optional)') }}</span>
+                        <select id="topic" name="topic">
+                            <option value="">{{ t('Select a topic') }}</option>
+                            {% for value, label in topics.items() %}
+                            <option value="{{ value }}"{% if value == selected_topic %} selected{% endif %}>{{ t(label) }}</option>
+                            {% endfor %}
+                        </select>
                     </label>
                     <label for="message" class="contact-full-width">
                         {{ t('Message') }}

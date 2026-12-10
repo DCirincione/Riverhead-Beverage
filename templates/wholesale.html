@@ -9,15 +9,15 @@
 {% block description %}{{ t('Riverhead Beverage offers licensed wholesale beverage distribution, weekly deliveries, and keg delivery for businesses and events on Long Island’s East End.') }}{% endblock %}
 
 {% block content %}
-    <article class="shell wholesale-page">
-        <div class="wholesale-intro">
+    <article class="wholesale-page">
+        <div class="shell wholesale-intro">
             <div class="wholesale-copy">
                 <h1>{{ t('Wholesale') }}</h1>
                 <p class="wholesale-lead">{{ t('Riverhead Beverage is a licensed wholesale distributor. We’ve delivered beverages across the North Fork and South Fork for over 60 years.') }}</p>
                 <p>{{ t('We supply fire departments, private golf courses, bars, restaurants, and catering halls. Call or stop in to put together a standing order or plan a delivery for your next event.') }}</p>
                 <div class="wholesale-actions">
                     <a class="button" href="{{ business.phone_href }}">{{ t('Call %(phone)s') | format(phone=business.phone) }}</a>
-                    <a class="outline-button" href="{{ page_url('contact') }}#message-heading">{{ t('Ask about wholesale') }}</a>
+                    <a class="outline-button" href="{{ page_url('contact', topic='wholesale') }}#message-heading">{{ t('Ask about wholesale') }}</a>
                 </div>
             </div>
 
@@ -27,25 +27,27 @@
             </section>
         </div>
 
-        <section class="wholesale-section section-divider" aria-labelledby="wholesale-services-heading">
-            <h2 id="wholesale-services-heading">{{ t('Wholesale services') }}</h2>
-            <div class="wholesale-grid">
-                <div class="wholesale-service">
-                    <h3>{{ t('Weekly deliveries') }}</h3>
-                    <p>{{ t('Set up weekly deliveries of beer, soda, and other beverages. We can order a wide variety of products to keep your business stocked.') }}</p>
-                </div>
-                <div class="wholesale-service">
-                    <h3>{{ t('Events and kegs') }}</h3>
-                    <p>{{ t('Tell us what you need and when your event is. We’ll put together an order and schedule delivery for the day of your event. We also deliver kegs for parties and bars.') }}</p>
-                </div>
-                <div class="wholesale-service">
-                    <h3>{{ t('Empties and stock rotation') }}</h3>
-                    <p>{{ t('We can pick up your empties after dropping off your order. At each stop, we tidy up and rotate stock so older products get used first.') }}</p>
+        <section class="wholesale-section service-band" aria-labelledby="wholesale-services-heading">
+            <div class="shell">
+                <h2 id="wholesale-services-heading">{{ t('Wholesale services') }}</h2>
+                <div class="wholesale-grid wholesale-service-grid">
+                    <div class="wholesale-service">
+                        <h3>{{ t('Weekly deliveries') }}</h3>
+                        <p>{{ t('Set up weekly deliveries of beer, soda, and other beverages. We can order a wide variety of products to keep your business stocked.') }}</p>
+                    </div>
+                    <div class="wholesale-service">
+                        <h3>{{ t('Events and kegs') }}</h3>
+                        <p>{{ t('Tell us what you need and when your event is. We’ll put together an order and schedule delivery for the day of your event. We also deliver kegs for parties and bars.') }}</p>
+                    </div>
+                    <div class="wholesale-service">
+                        <h3>{{ t('Empties and stock rotation') }}</h3>
+                        <p>{{ t('We can pick up your empties after dropping off your order. At each stop, we tidy up and rotate stock so older products get used first.') }}</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="wholesale-section section-divider" aria-labelledby="wholesale-delivery-photos-heading">
+        <section class="shell wholesale-section section-divider" aria-labelledby="wholesale-delivery-photos-heading">
             <h2 id="wholesale-delivery-photos-heading">{{ t('Deliveries in action') }}</h2>
             <div class="wholesale-grid">
                 {{ wholesale_photo('wholesale-kegs.webp', 'Beer kegs strapped inside the delivery van beside cases of beer.') }}
@@ -54,7 +56,7 @@
             </div>
         </section>
 
-        <section class="wholesale-section section-divider" aria-labelledby="wholesale-stock-photos-heading">
+        <section class="shell wholesale-section section-divider" aria-labelledby="wholesale-stock-photos-heading">
             <h2 id="wholesale-stock-photos-heading">{{ t('Stock organization') }}</h2>
             <div class="wholesale-grid">
                 <figure class="wholesale-stock-photo">

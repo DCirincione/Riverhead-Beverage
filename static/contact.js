@@ -24,6 +24,8 @@ form.addEventListener('submit', (event) => {
     const message = fields.get('message').trim().replace(/\r?\n/g, '\r\n');
 
     const { subject, nameLabel, emailLabel, phoneLabel } = form.dataset;
+    const topic = form.elements.topic.selectedOptions[0];
+    const draftSubject = topic.value ? `${subject} — ${topic.textContent.trim()}` : subject;
     const body = [
         `${nameLabel}: ${firstName} ${lastName}`,
         `${emailLabel}: ${email}`,
@@ -32,7 +34,7 @@ form.addEventListener('submit', (event) => {
         message,
     ].join('\r\n');
 
-    window.location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `${form.action}?subject=${encodeURIComponent(draftSubject)}&body=${encodeURIComponent(body)}`;
 });
 
 form.querySelector('button[type="submit"]').disabled = false;

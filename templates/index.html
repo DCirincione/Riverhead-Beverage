@@ -11,7 +11,7 @@
         <section class="hero-band" aria-labelledby="welcome-title">
             <div class="shell hero">
                 <div class="hero-content">
-                    <h1 id="welcome-title">{{ t('Good drinks.') }}<br><span>{{ t('Good company.') }}</span></h1>
+                    <h1 id="welcome-title">{{ t('Steer here') }}<br><span>{{ t('for beer.') }}</span></h1>
                     <p>{{ t('Find craft beer, kegs, seasonal releases, and everyday drinks at Riverhead Beverage.') }}</p>
                     <a class="button" href="#what-we-carry">{{ t('See what we carry') }}</a>
                 </div>
@@ -36,8 +36,8 @@
                     <h3>{{ t('Domestic & Imported Beer') }}</h3>
                 </article>
                 <article class="home-card">
-                    {{ photo_placeholder(t('A close-up of a few ciders and THC beverages with their labels visible.')) }}
-                    <h3>{{ t('Ciders & THC Beverages') }}</h3>
+                    {{ photo_placeholder(t('A close-up of a few ciders with their labels visible.')) }}
+                    <h3>{{ t('Ciders') }}</h3>
                 </article>
                 <article class="home-card">
                     {{ photo_placeholder(t('A wide shot of the soda, water, sports drink, and energy drink shelves or coolers.')) }}
@@ -84,19 +84,21 @@
             </div>
         </section>
 
-        <div class="shell home-section home-services section-divider">
-            <section class="home-card home-service" aria-labelledby="kegs-heading">
-                {{ photo_placeholder(t('A wide shot of the keg area with a few keg labels visible.')) }}
-                <h2 id="kegs-heading">{{ t('Kegs & Special Orders') }}</h2>
-                <p>{{ t('Looking for a keg or a case of something we don’t normally stock? Tell us what you’re looking for, the size or quantity, and when you need it. We’ll check if we can order it.') }}</p>
-                <a class="outline-button" href="{{ page_url('contact') }}#message-heading">{{ t('Ask about a keg or special order') }}</a>
-            </section>
-            <section class="home-card home-service" aria-labelledby="delivery-heading">
-                {{ photo_placeholder(t('A wide shot of beverage cases staged for a business delivery or being loaded for one.')) }}
-                <h2 id="delivery-heading">{{ t('Business Delivery') }}</h2>
-                <p>{{ t('We deliver to local business accounts. Tell us about your business and what you need stocked to get started.') }}</p>
-                <a class="outline-button" href="{{ page_url('wholesale') }}">{{ t('Explore wholesale delivery') }}</a>
-            </section>
+        <div class="service-band">
+            <div class="shell home-section home-services">
+                <section class="home-service" aria-labelledby="kegs-heading">
+                    {{ photo_placeholder(t('A wide shot of the keg area with a few keg labels visible.')) }}
+                    <h2 id="kegs-heading">{{ t('Kegs & Special Orders') }}</h2>
+                    <p>{{ t('Looking for a keg or a case of something we don’t normally stock? Tell us what you’re looking for, the size or quantity, and when you need it. We’ll check if we can order it.') }}</p>
+                    <a class="outline-button" href="{{ page_url('contact', topic='keg') }}#message-heading">{{ t('Ask about a keg or special order') }}</a>
+                </section>
+                <section class="home-service" aria-labelledby="delivery-heading">
+                    {{ photo_placeholder(t('A wide shot of beverage cases staged for a business delivery or being loaded for one.')) }}
+                    <h2 id="delivery-heading">{{ t('Business Delivery') }}</h2>
+                    <p>{{ t('We deliver to local business accounts. Tell us about your business and what you need stocked to get started.') }}</p>
+                    <a class="outline-button" href="{{ page_url('wholesale') }}">{{ t('Explore wholesale delivery') }}</a>
+                </section>
+            </div>
         </div>
 
         <section class="shell home-section home-feature home-visit section-divider" id="visit" aria-labelledby="visit-heading">

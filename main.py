@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from urllib.parse import urlencode
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -61,11 +62,11 @@ def render_page(request: Request, template: str):
             target = f"{target}?{request.url.query}"
         return RedirectResponse(target, headers={**headers, "Cache-Control": "private, no-store"})
 
-    def page_url(name: str, locale: str = language):
+    def page_url(name: str, locale: str = language, **query_params: str):
         path = request.url_for(f"{name}_es" if locale == "es" else name).path
         if locale != language or (locale == "en" and selected == "en" and saved != "en"):
-            return f"{path}?lang={locale}"
-        return path
+            query_params["lang"] = locale
+        return f"{path}?{urlencode(query_params)}" if query_params else path
 
     def translate(message: str):
         return SPANISH.get(message, message) if language == "es" else message
