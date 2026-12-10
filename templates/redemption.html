@@ -152,8 +152,8 @@
 {% endblock %}
 
 {% block content %}
-    <div class="shell redemption-page">
-        <div class="redemption-layout">
+    <div class="redemption-page">
+        <div class="shell redemption-layout">
             <h1>{{ t('Redemption Center') }}</h1>
             <section class="redemption-hours" aria-labelledby="redemption-hours-heading">
                 <h2 id="redemption-hours-heading">{{ t('Redemption Hours') }}</h2>
@@ -182,26 +182,28 @@
             </section>
         </div>
 
-        <section class="redemption-sorting section-divider" id="sorting-guide" aria-labelledby="sorting-heading">
-            <h2 id="sorting-heading">{{ t('How to sort your returns') }}</h2>
-            <p>{{ t('Separate plastic bottles, cans, and glass first. Then sort each material by the distributor or company that takes it back.') }}</p>
+        <section class="redemption-sorting service-band" id="sorting-guide" aria-labelledby="sorting-heading">
+            <div class="shell">
+                <h2 id="sorting-heading">{{ t('How to sort your returns') }}</h2>
+                <p>{{ t('Separate plastic bottles, cans, and glass first. Then sort each material by the distributor or company that takes it back.') }}</p>
 
-            <section class="redemption-packing" aria-labelledby="at-home-heading">
-                <h3 id="at-home-heading">{{ t('How to pack your returns') }}</h3>
-                <p>{{ t('Use separate bags for plastic bottles and cans. We provide clear bags if you want to sort and bag your empties at home.') }}</p>
-                <div class="redemption-options redemption-packing-options">
-                    {% for material, guide in packing_guides.items() %}
-                    <div class="redemption-option">
-                        <h4 id="redemption-{{ guide.key }}-heading">{{ t(material) }}</h4>
-                        {{ packing_summary(material, guide) }}
-                        {{ sorting_options(material, guide) }}
+                <section class="redemption-packing" aria-labelledby="at-home-heading">
+                    <h3 id="at-home-heading">{{ t('How to pack your returns') }}</h3>
+                    <p>{{ t('Use separate bags for plastic bottles and cans. We provide clear bags if you want to sort and bag your empties at home.') }}</p>
+                    <div class="redemption-options redemption-packing-options">
+                        {% for material, guide in packing_guides.items() %}
+                        <div class="redemption-option">
+                            <h4 id="redemption-{{ guide.key }}-heading">{{ t(material) }}</h4>
+                            {{ packing_summary(material, guide) }}
+                            {{ sorting_options(material, guide) }}
+                        </div>
+                        {% endfor %}
                     </div>
-                    {% endfor %}
-                </div>
-            </section>
+                </section>
+            </div>
         </section>
 
-        <div class="redemption-donations-divider section-divider">
+        <div class="shell redemption-donations-divider section-divider">
             <section class="redemption-donations" id="hannahs-cans-for-cancer" aria-labelledby="hannah-heading">
                 <div class="redemption-donation-copy">
                     <h2 id="hannah-heading">Hannah’s Cans for Cancer</h2>

@@ -957,11 +957,16 @@ button,
     border-inline-start: 1px solid var(--service-divider);
 }
 
+.home-service-photo,
 .wholesale-photo {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 1rem;
+}
+
+.home-service-photo {
+    width: 92%;
 }
 
 .wholesale-stock-photo {
@@ -1037,7 +1042,7 @@ button,
 }
 
 .redemption-returns > p,
-.redemption-sorting > p,
+.redemption-sorting > .shell > p,
 .redemption-packing > p {
     margin-top: 0.75rem;
 }
@@ -1050,13 +1055,14 @@ button,
     padding-block-start: clamp(1.25rem, 3vw, 2.25rem);
 }
 
-.wholesale-section.service-band {
+.wholesale-section.service-band,
+.redemption-sorting.service-band {
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .redemption-packing h3 {
     margin: 1.75rem 0 0.75rem;
-    color: var(--blue);
+    color: var(--gold);
     font-size: 1.25rem;
 }
 
@@ -1067,6 +1073,7 @@ button,
 
 .redemption-packing-options > .redemption-option {
     background: var(--pale-blue);
+    color: var(--navy);
     border-top: 3px solid var(--gold);
 }
 
@@ -1156,6 +1163,7 @@ button,
 
 .redemption-sorting-dialog {
     --dialog-padding: clamp(0.75rem, 3vw, 1.5rem);
+    --link-highlight: var(--blue);
     width: min(59rem, calc(100% - 1.5rem));
     max-height: calc(100% - 1.5rem);
     padding: 0;

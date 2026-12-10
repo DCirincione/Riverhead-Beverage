@@ -87,13 +87,17 @@
         <div class="service-band">
             <div class="shell home-section home-services">
                 <section class="home-service" aria-labelledby="kegs-heading">
-                    {{ photo_placeholder(t('A wide shot of the keg area with a few keg labels visible.')) }}
+                    <img class="home-service-photo" src="{{ url_for('static', path='images/wholesale-kegs.webp').path }}"
+                         alt="{{ t('Beer kegs strapped inside the delivery van beside cases of beer.') }}"
+                         width="882" height="590" loading="lazy" decoding="async">
                     <h2 id="kegs-heading">{{ t('Kegs & Special Orders') }}</h2>
                     <p>{{ t('Looking for a keg or a case of something we don’t normally stock? Tell us what you’re looking for, the size or quantity, and when you need it. We’ll check if we can order it.') }}</p>
                     <a class="outline-button" href="{{ page_url('contact', topic='keg') }}#message-heading">{{ t('Ask about a keg or special order') }}</a>
                 </section>
                 <section class="home-service" aria-labelledby="delivery-heading">
-                    {{ photo_placeholder(t('A wide shot of beverage cases staged for a business delivery or being loaded for one.')) }}
+                    <img class="home-service-photo" src="{{ url_for('static', path='images/wholesale-cases.webp').path }}"
+                         alt="{{ t('Cases of beer and soda loaded inside the delivery van.') }}"
+                         width="882" height="590" loading="lazy" decoding="async">
                     <h2 id="delivery-heading">{{ t('Business Delivery') }}</h2>
                     <p>{{ t('We deliver to local business accounts. Tell us about your business and what you need stocked to get started.') }}</p>
                     <a class="outline-button" href="{{ page_url('wholesale') }}">{{ t('Explore wholesale delivery') }}</a>
