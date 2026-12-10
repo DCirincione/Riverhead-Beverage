@@ -1,7 +1,42 @@
 {% extends "base.html" %}
 {% from "photo_placeholder.html" import photo_placeholder with context %}
 
-{% macro sorting_options(material, key, photo_description, photo=none) %}
+{% set redemption_hours = {
+    'Monday–Saturday': '9 AM–5 PM',
+    'Sunday': '10 AM–4 PM',
+} %}
+
+{% set glass_groups = {
+    'Claire Rose': [
+        'Amstel', 'Blue Point', 'Breckenridge', 'Bud Ice', 'Bud Light Seltzer', 'Budlight',
+        'Budweiser', 'Busch', 'Colt 45', 'Franziskaner', 'Goose Island', 'Great South Bay',
+        'Greenport', 'Harpoon', 'Kona', 'Landshark', 'Long Ireland', 'Michelob', 'Natty Daddy',
+        'Natural Ice', 'Natural Light', 'Odouls', 'Old Milwaukee', 'Omission', 'Redbridge',
+        'Spatan', 'Stella Artois',
+    ],
+    'Manhattan': ['Arnold Palmer', 'Blue Moon', 'Capt Lawrence', 'Carib', 'Coors', 'Corona', 'Genesee', 'Grolsch', 'Ithaca', 'Keystone', 'Heineken', 'Labatt', 'Mikes Hard', 'Modelo', 'New Belgium', 'Oyster Bay Brewing', 'Pacifico', 'Redds Apple Ale', 'Sam Adams', 'San Pelligrino', 'Saranac', 'Shiner Bock', 'Sweet Water', 'Truly', 'Twisted Tea', 'Two Roads', 'White Claw', 'Yuengling', '21st Amendment Brewing'],
+    'Boening': ['Bass', 'Becks', 'Brooklyn', 'Fosters', 'Guiness', 'Harp', 'Jack Daniels', 'Leinenkugels', 'Miller', 'Molson', 'Montauk', 'Peconic County', 'Peroni', 'Presidente', 'Pilsner Urquell', 'Red Stripe', 'Seagrams', 'Sierra Nevada', 'Smirnoff', 'Smithwicks', "St Pauli Girl"],
+    'Union': ['Athletic N/A', 'Barrier', 'Bells', 'Bitburger', 'Bronx Brewery', 'Carlsberg', 'Dales Pale Ale', 'Five Boroughs', 'Flying Dog', 'Kentucky Bourbon', 'Lagunitas', 'Left Hand', 'Long Trail', 'North Fork', 'Okocim', 'Ommnegang', 'Oskar Blues', 'Sixpoint', 'Southern Tier', 'Stone', 'Troegs', 'Two Robbers', 'Victory'],
+} %}
+
+{% set soda_groups = {
+    'Coke': ['Coke', 'Sprite', 'Barqs', 'Dasani', 'Dr. Pepper', 'Fanta', 'Fresca', 'Seagrams', 'Vitamin Water'],
+    'Pepsi': ['Aquafina', 'Crush', 'Evion', 'Mtn Dew', 'Mug', 'Pepsi', 'Propel', 'Schweppes', 'Sierra Mist', 'Starry'],
+    'Canada Dry': ['7up', 'A&W Rootbeer', 'Canada Dry', 'Dr Brown', 'Sunkist', 'Welchs'],
+} %}
+
+{% set redemption_groups = {
+    'Plastic bottles': dict({'Poland Spring': ['Poland Spring', 'Deer Park', 'Pure Life']}, **soda_groups),
+    'Glass bottles': glass_groups,
+    'Cans': dict(glass_groups, SKI=['Cigar City', 'Clausthaler', 'Founders', 'Gaffel', 'Hofbrau', 'Schofferhofer', 'Weihenstephaner'], **soda_groups),
+} %}
+
+{% set single_brands = {
+    'Plastic bottles': ['Hal’s', 'Kirkland', 'Wesley Farms', 'Smart Water', 'Polar'],
+    'Cans': ['Red Bull', 'Monster', 'Polar'],
+} %}
+
+{% macro sorting_options(material, key, image_height) %}
     <button class="outline-button redemption-sorting-trigger" type="button"
             aria-haspopup="dialog" aria-controls="redemption-{{ key }}-sorting"
             aria-describedby="redemption-{{ key }}-heading">{{ t('View sorting options') }}</button>
@@ -13,16 +48,13 @@
             </form>
         </div>
         <div class="redemption-sorting-dialog-body">
-            {% if photo %}
-            {% set filename, width, height = photo %}
-            {% set photo_url = url_for('static', path='images/' ~ filename).path %}
-            <div class="redemption-sorting-photo">
-                <img src="{{ photo_url }}" alt="{{ t(photo_description) }}" width="{{ width }}" height="{{ height }}" loading="lazy">
-                <a href="{{ photo_url }}" target="_blank" rel="noopener noreferrer">{{ t('Open full-size guide (opens in a new tab)') }}</a>
-            </div>
-            {% else %}
-            {{ photo_placeholder(t(photo_description)) }}
-            {% endif %}
+            {% set guide_url = url_for('static', path='images/redemption-' ~ key ~ '-guide.webp').path %}
+            <a class="redemption-sorting-photo" href="{{ guide_url }}" target="_blank" rel="noopener noreferrer"
+               aria-haspopup="dialog" aria-controls="redemption-guide-viewer" aria-labelledby="redemption-{{ key }}-view-guide">
+                <span id="redemption-{{ key }}-view-guide">{{ t('View guide full screen') }}</span>
+                <img src="{{ guide_url }}" alt="{{ t('Illustrated sorting guide with brand labels inside each bag or box.') }}"
+                     width="1280" height="{{ image_height }}" loading="lazy">
+            </a>
             <div class="redemption-groups">
                 {% for group, brands in redemption_groups[material].items() %}
                 <details class="redemption-group">
@@ -43,12 +75,12 @@
                     </div>
                 </details>
                 {% endfor %}
-                {% if material == 'Plastic bottles' %}
+                {% if material in single_brands %}
                 <div class="redemption-single-brands">
                     <h4>{{ t('Single-brand returns') }}</h4>
-                    <p>{{ t('Keep each of these brands separate.') }}</p>
+                    <p>{{ t('Bag each of these brands separately.') }}</p>
                     <ul>
-                        {% for brand in plastic_single_brands %}
+                        {% for brand in single_brands[material] %}
                         <li>{{ brand }}</li>
                         {% endfor %}
                     </ul>
@@ -113,7 +145,7 @@
                         <ul>
                             <li>{{ t('All bottles in a bag must be the same size.') }}</li>
                         </ul>
-                        {{ sorting_options('Plastic bottles', 'plastic', 'One sorting guide showing the plastic bottle bags and which bottles go in each bag, with every distributor and single-brand group labeled.') }}
+                        {{ sorting_options('Plastic bottles', 'plastic', 1272) }}
                     </div>
                     <div class="redemption-option">
                         <h4 id="redemption-cans-heading">{{ t('Cans') }}</h4>
@@ -121,7 +153,7 @@
                         <ul>
                             <li>{{ t('All cans in a bag must be the same size and the same brand.') }}</li>
                         </ul>
-                        {{ sorting_options('Cans', 'cans', 'Beer and soda sorting sign with example brands grouped under Bud, Coors, Miller, Coke, Pepsi, and Canada Dry.', ('redemption-can-sorting.webp', 728, 968)) }}
+                        {{ sorting_options('Cans', 'cans', 2599) }}
                     </div>
                     <div class="redemption-option">
                         <h4 id="redemption-glass-heading">{{ t('Glass bottles') }}</h4>
@@ -129,7 +161,7 @@
                         <ul>
                             <li>{{ t('Place glass bottles in boxes, grouped by who takes them back.') }}</li>
                         </ul>
-                        {{ sorting_options('Glass bottles', 'glass', 'One sorting guide showing the glass bottle boxes and which bottles go in each box, with every distributor group labeled.') }}
+                        {{ sorting_options('Glass bottles', 'glass', 1684) }}
                     </div>
                 </div>
             </section>
@@ -141,11 +173,17 @@
                     <h2 id="hannah-heading">Hannah’s Cans for Cancer</h2>
                     <p><strong>{{ t('To donate, bring your rinsed-out returns to Riverhead Beverage and tell our staff they’re for Hannah.') }}</strong></p>
                     <p>{{ t('The idea started with a local newspaper article about a woman who recycled cans to raise money. Hannah and Colby already returned bottles and cans with Dave, and Hannah decided to use the deposits to help kids with cancer.') }}</p>
-                    <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the') }} <a href="http://www.smilesforscott.com/">Smiles for Scott Foundation</a>.</p>
-                    <p><a href="https://hannahpro.blogspot.com/">{{ t('Read more on Hannah’s blog') }}</a></p>
+                    <p>{{ t('The organizations the fundraiser aims to help include Child Life at Schneider’s, Spaulding Rehabilitation Hospital, where Hannah stayed for inpatient rehabilitation while receiving radiation treatment in Boston, and the Smiles for Scott Foundation.') }}</p>
+                    <p><a href="https://www.facebook.com/HannahsCansForCancer" target="_blank" rel="noopener noreferrer">{{ t('Read more on Hannah’s Facebook page') }}</a></p>
                 </div>
                 <img src="{{ url_for('static', path='images/hannah-cans-for-cancer.avif').path }}" alt="{{ t('Hannah smiling on a walkway by the water') }}" width="344" height="408" loading="lazy">
             </section>
         </div>
+        <dialog class="redemption-guide-viewer" id="redemption-guide-viewer" aria-label="{{ t('Full-screen sorting guide') }}">
+            <form method="dialog" class="redemption-guide-toolbar">
+                <button class="outline-button" type="submit" autofocus>{{ t('Close') }}</button>
+            </form>
+            <div class="redemption-guide-image" tabindex="0"></div>
+        </dialog>
     </div>
 {% endblock %}

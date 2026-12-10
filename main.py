@@ -16,62 +16,6 @@ SPANISH = json.loads((ROOT / "translations" / "es.json").read_text(encoding="utf
 LANGUAGES = {"en", "es"}
 LANGUAGE_COOKIE = "riverhead_language"
 
-SITE_PAGES = (
-    ("homepage", "Home"),
-    ("wholesale", "Wholesale"),
-    ("redemption_center", "Redemption Center"),
-    ("about", "About Us"),
-    ("contact", "Contact"),
-)
-
-BUSINESS = {
-    "street": "998 Osborn Ave",
-    "locality": "Riverhead, NY 11901",
-    "phone": "631-727-0440",
-    "phone_href": "tel:+16317270440",
-    "email": "Riverheadbeverage@gmail.com",
-    "hours": {
-        "Monday–Saturday": "9 AM–7 PM",
-        "Sunday": "10 AM–5 PM",
-    },
-}
-
-REDEMPTION_HOURS = {
-    "Monday–Saturday": "9 AM–5 PM",
-    "Sunday": "10 AM–4 PM",
-}
-
-GLASS_REDEMPTION_GROUPS = {
-    "Claire Rose": ("Bud", "Greenport"),
-    "Manhattan": ("Coors", "Sam Adams", "Labatt"),
-    "Boening": ("Miller",),
-    "Union": (),
-}
-
-REDEMPTION_GROUPS = {
-    "Plastic bottles": {
-        "Poland Spring": ("Poland Spring", "Deer Park", "Pure Life"),
-        "Coke": ("Coke", "Sprite"),
-        "Pepsi": (),
-        "Canada Dry": (),
-        "Polar": (),
-    },
-    "Glass bottles": GLASS_REDEMPTION_GROUPS,
-    "Cans": dict.fromkeys(
-        (*GLASS_REDEMPTION_GROUPS, "SKI", "Coke", "Pepsi", "Canada Dry", "Polar", "Monster", "Red Bull"),
-        (),
-    ),
-}
-
-PLASTIC_SINGLE_BRANDS = ("Hal’s", "Kirkland", "Wesley Farms", "Smart Water")
-
-SOCIAL_LINKS = {
-    "Instagram": "https://www.instagram.com/riverheadbeverage/",
-    "Facebook": "https://www.facebook.com/RiverheadBeverage/",
-}
-
-templates.env.globals.update(business=BUSINESS, social_links=SOCIAL_LINKS, site_pages=SITE_PAGES)
-
 
 def browser_language(accept_language: str) -> str:
     preferred, best_quality = "en", 0.0
@@ -97,7 +41,7 @@ def browser_language(accept_language: str) -> str:
     return preferred
 
 
-def render_page(request: Request, template: str, **context):
+def render_page(request: Request, template: str):
     route = request.scope["route"].name
     language = "es" if route.endswith("_es") else "en"
     page = route.removesuffix("_es")
@@ -129,7 +73,7 @@ def render_page(request: Request, template: str, **context):
     response = templates.TemplateResponse(
         request=request,
         name=template,
-        context={"language": language, "page": page, "page_url": page_url, "t": translate, **context},
+        context={"language": language, "page": page, "page_url": page_url, "t": translate},
         headers={**headers, "Content-Language": language},
     )
     if selected and selected != saved:
@@ -166,13 +110,7 @@ async def about(request: Request):
 @app.get("/es/devolucion-de-envases", name="redemption_center_es", include_in_schema=False, response_class=HTMLResponse)
 @app.get("/redemption-center", response_class=HTMLResponse)
 async def redemption_center(request: Request):
-    return render_page(
-        request,
-        "redemption.html",
-        redemption_hours=REDEMPTION_HOURS,
-        redemption_groups=REDEMPTION_GROUPS,
-        plastic_single_brands=PLASTIC_SINGLE_BRANDS,
-    )
+    return render_page(request, "redemption.html")
 
 
 @app.get("/es/contacto", name="contact_es", include_in_schema=False, response_class=HTMLResponse)
