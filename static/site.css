@@ -364,8 +364,8 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: clamp(2rem, 5vw, 5.25rem);
-    padding-block: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 3vw, 2.5rem);
+    gap: clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5.25rem);
+    padding-block-start: clamp(3.5rem, 7vw, 7rem);
 }
 
 .hero h1 {
@@ -436,6 +436,7 @@ button,
 
 .hero-scroll {
     display: grid;
+    grid-column: 1 / -1;
     place-items: center;
     width: 3rem;
     height: 3rem;
@@ -1564,15 +1565,40 @@ button,
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .hero-band {
+        padding-block-end: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+    }
+
+    .hero {
+        gap: clamp(0.875rem, 3svh, 1.5rem);
+        padding-block-start: clamp(1rem, 4svh, 2.5rem);
+    }
+
     .hero h1,
     html[lang="es"] .hero h1 {
         font-size: clamp(2.9rem, calc(10vw * var(--text-scale)), 5.75rem);
     }
 
-    .hero-media img {
-        aspect-ratio: 3 / 2;
+    .hero p {
+        margin-block: 1rem 1.25rem;
     }
 
+    .hero-media img {
+        aspect-ratio: 3 / 2;
+        max-block-size: clamp(6rem, 26svh, 18rem);
+    }
+
+}
+
+@media (max-width: 33rem) and (max-height: 40rem), (max-width: 22rem) {
+    .hero h1,
+    html[lang="es"] .hero h1 {
+        font-size: clamp(2.25rem, calc(8.6vw * var(--text-scale)), 3.5rem);
+    }
+
+    .hero-scroll {
+        grid-row: 2;
+    }
 }
 
 @media (max-width: 33rem) {

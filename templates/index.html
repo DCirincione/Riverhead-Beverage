@@ -18,10 +18,10 @@
                 <div class="hero-media">
                     <img src="{{ url_for('static', path='images/beverages-on-ice.webp').path }}" alt="{{ t('Chilled bottles and a can nestled in ice') }}" width="1440" height="960" fetchpriority="high">
                 </div>
+                <a class="hero-scroll" href="#what-we-carry" aria-label="{{ t('Scroll to What We Carry') }}">
+                    <span aria-hidden="true">↓</span>
+                </a>
             </div>
-            <a class="hero-scroll" href="#what-we-carry" aria-label="{{ t('Scroll to What We Carry') }}">
-                <span aria-hidden="true">↓</span>
-            </a>
         </section>
 
         <section class="shell home-section section-divider" id="what-we-carry" aria-labelledby="selection-heading" tabindex="-1">
