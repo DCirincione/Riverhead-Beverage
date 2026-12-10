@@ -16,6 +16,7 @@ document.querySelectorAll('.redemption-sorting-trigger').forEach((button) => {
     const planGroups = plan.querySelector('.redemption-plan-groups');
     const clearButton = plan.querySelector('.redemption-plan-clear');
     const jumpButton = dialog.querySelector('.redemption-plan-jump');
+    const jumpCount = jumpButton.querySelector('.redemption-plan-jump-count');
     const planHeading = plan.querySelector('h5');
     const selected = new Set();
     const resultButtons = new Map();
@@ -98,7 +99,8 @@ document.querySelectorAll('.redemption-sorting-trigger').forEach((button) => {
         plan.querySelector('.redemption-plan-empty').hidden = !empty;
         clearButton.hidden = empty;
         jumpButton.hidden = empty;
-        jumpButton.textContent = jumpButton.dataset.label.replace('%(count)s', selected.size);
+        jumpButton.setAttribute('aria-label', jumpButton.dataset.label.replace('%(count)s', selected.size));
+        jumpCount.textContent = selected.size;
         announcement.textContent = plan.dataset.selectedCount.replace('%(count)s', selected.size);
     }
 
@@ -154,8 +156,13 @@ document.querySelectorAll('.redemption-sorting-trigger').forEach((button) => {
         search.focus();
     });
     jumpButton.addEventListener('click', () => {
+        const reduceMotion = document.documentElement.hasAttribute('data-reduce-motion')
+            || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         planHeading.focus({ preventScroll: true });
-        plan.scrollIntoView({ block: 'start' });
+        body.scrollTo({
+            top: body.scrollTop + planHeading.getBoundingClientRect().top - body.getBoundingClientRect().top - 5,
+            behavior: reduceMotion ? 'auto' : 'smooth',
+        });
     });
     search.closest('label').hidden = false;
     button.addEventListener('click', () => {

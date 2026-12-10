@@ -483,6 +483,10 @@ button,
     scroll-margin-block-start: 1.25rem;
 }
 
+#what-we-carry:focus {
+    outline: none;
+}
+
 .home-section h2 {
     font: 400 clamp(2rem, calc(3.6vw * var(--text-scale)), 3.25rem) / 1.08 Georgia, serif;
     letter-spacing: -0.04em;
@@ -1886,6 +1890,10 @@ button,
         overscroll-behavior: contain;
     }
 
+    .redemption-sorting-dialog:has(.redemption-plan-jump:not([hidden])) .redemption-sorting-dialog-body {
+        scroll-padding-bottom: var(--accessibility-clearance);
+    }
+
     .redemption-sorting-workspace,
     .redemption-sorting-plan {
         overflow: visible;
@@ -1894,7 +1902,7 @@ button,
     .redemption-sorting-plan {
         border-inline-start: 0;
         border-block-start: 1px solid var(--line);
-        padding-block-end: max(var(--dialog-padding), env(safe-area-inset-bottom));
+        padding-block-end: var(--accessibility-clearance);
     }
 
     .redemption-sorting-plan[data-empty] {
@@ -1902,22 +1910,45 @@ button,
     }
 
     .redemption-plan-jump:not([hidden]) {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        padding: 0.3em 0.85em;
-        border: 1px solid var(--gold);
-        background: var(--gold);
-        color: var(--navy);
-        font: inherit;
-        font-size: 0.875rem;
-        font-weight: 750;
+        position: fixed;
+        right: var(--accessibility-right);
+        bottom: var(--accessibility-bottom);
+        z-index: 1;
+        display: grid;
+        width: var(--accessibility-trigger-size);
+        height: var(--accessibility-trigger-size);
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--white);
+        background: var(--blue);
+        color: var(--white);
+        box-shadow: 0 5px 16px rgb(0 11 38 / 24%);
         cursor: pointer;
     }
 
+    .redemption-plan-jump:hover {
+        background: var(--navy);
+    }
+
+    .redemption-plan-jump-count {
+        position: absolute;
+        inset: -5px -5px auto auto;
+        display: grid;
+        min-width: 22px;
+        min-height: 22px;
+        place-items: center;
+        padding-inline: 3px;
+        border: 1px solid var(--white);
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--navy);
+        font: 750 12px/1 system-ui, sans-serif;
+    }
+
     .redemption-plan-jump:focus-visible {
-        outline-color: var(--gold);
+        outline: 2px solid var(--navy);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--white);
     }
 
     .hero-band {

@@ -146,7 +146,7 @@
   "Add": "Añadir",
   "Added": "Añadido",
   "Select %(brand)s (%(destination)s)": "Seleccionar %(brand)s (%(destination)s)",
-  "View plan (%(count)s)": "Ver plan (%(count)s)",
+  "View sorting plan (%(count)s)": "Ver plan (%(count)s)",
   "%(group)s group": "Grupo %(group)s",
   "Bag separately": "Embolsar por separado",
   "Matching brands (%(count)s)": "Marcas encontradas (%(count)s)",

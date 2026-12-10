@@ -87,7 +87,13 @@
                 <input type="search" autocomplete="off" spellcheck="false" aria-controls="redemption-{{ key }}-results redemption-{{ key }}-plan">
             </label>
             <button class="redemption-plan-jump" type="button" hidden aria-controls="redemption-{{ key }}-plan"
-                    data-label="{{ t('View plan (%(count)s)') }}"></button>
+                    data-label="{{ t('View sorting plan (%(count)s)') }}">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3 6h10M3 11h8M3 16h8m6-9v12m-4-4 4 4 4-4"/>
+                </svg>
+                <span class="redemption-plan-jump-count" aria-hidden="true"></span>
+            </button>
         </div>
         <div class="redemption-sorting-dialog-body">
             <p class="redemption-search-announcement" role="status"></p>
