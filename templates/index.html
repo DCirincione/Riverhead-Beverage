@@ -11,7 +11,8 @@
         <section class="hero-band" aria-labelledby="welcome-title">
             <div class="shell hero">
                 <div class="hero-content">
-                    <h1 id="welcome-title">{{ t('Steer here') }}<br><span>{{ t('for beer.') }}</span></h1>
+                    {% set headline, accent = t('Steer here\nfor beer.').split('\n', 1) %}
+                    <h1 id="welcome-title">{{ headline }}<br><span>{{ accent }}</span></h1>
                     <p>{{ t('Find craft beer, kegs, seasonal releases, and everyday drinks at Riverhead Beverage.') }}</p>
                     <a class="button" href="#what-we-carry">{{ t('See what we carry') }}</a>
                 </div>
@@ -56,7 +57,9 @@
                 <div class="seasonal-gallery">
                     <ul class="seasonal-track" id="seasonal-picks" role="list" aria-label="{{ t('Seasonal beer selection') }}" tabindex="0">
                         <li class="seasonal-slide">
-                            {{ photo_placeholder(t('A photo of pumpkin ales in the cooler, with their labels facing forward.')) }}
+                            <img class="seasonal-photo" src="{{ url_for('static', path='images/seasonal-pumpkin-beers.jpg').path }}"
+                                 alt="{{ t('Pumpkin ales and other fall beers displayed on store shelves.') }}"
+                                 width="387" height="516" loading="lazy" decoding="async">
                         </li>
                         <li class="seasonal-slide">
                             {{ photo_placeholder(t('A close-up of Oktoberfest beer bottles or cans on the shelf.')) }}

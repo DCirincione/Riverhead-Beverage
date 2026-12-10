@@ -560,6 +560,7 @@ button,
 }
 
 .seasonal-gallery {
+    --seasonal-slide-width: 16rem;
     min-width: 0;
 }
 
@@ -619,9 +620,17 @@ button,
     scroll-snap-align: start;
 }
 
+.seasonal-photo {
+    display: block;
+    place-self: center;
+    width: min(100%, var(--seasonal-slide-width));
+    height: auto;
+    border-radius: 1rem;
+}
+
 .seasonal-track[data-previews] {
-    grid-auto-columns: 60%;
-    gap: clamp(0.5rem, 1.4vw, 0.85rem);
+    grid-auto-columns: min(60%, var(--seasonal-slide-width));
+    gap: clamp(0.375rem, 1vw, 0.625rem);
 }
 
 .seasonal-track[data-previews] .seasonal-slide {
@@ -991,9 +1000,16 @@ button,
 }
 
 .redemption-layout {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    row-gap: clamp(1.5rem, 3.25vw, 2.75rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
     align-items: start;
+}
+
+.redemption-layout > :is(h1, .redemption-returns) {
+    grid-column: span 2;
+}
+
+.redemption-layout > .redemption-option {
+    align-self: stretch;
 }
 
 .redemption-hours,
@@ -1005,7 +1021,7 @@ button,
 }
 
 .redemption-hours {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1 / span 2;
     border-top: 3px solid var(--gold);
     background: var(--pale-blue);
@@ -1022,6 +1038,12 @@ button,
 
 .redemption-hours dd {
     margin: 0;
+}
+
+.redemption-return-note {
+    border-inline-start-width: 3px;
+    border-inline-start-color: var(--gold);
+    background: var(--cream);
 }
 
 .redemption-options {
@@ -1856,11 +1878,7 @@ button,
         border-block-start: 1px solid var(--service-divider);
     }
 
-    .redemption-layout {
-        row-gap: 1.25rem;
-    }
-
-    .redemption-hours {
+    .redemption-layout > :is(h1, .redemption-returns, .redemption-hours) {
         grid-area: auto;
     }
 

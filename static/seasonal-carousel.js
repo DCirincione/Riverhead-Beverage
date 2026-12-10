@@ -10,7 +10,6 @@ const duplicates = new Map();
 
 let rotating = true;
 let inView = false;
-let pointerInside = false;
 let timer;
 let scrollTimeout;
 let jumpFrame;
@@ -75,14 +74,11 @@ function updatePlayback() {
     playback.toggleAttribute('data-rotating', rotating);
     playback.setAttribute('aria-label', rotating ? playback.dataset.pauseLabel : playback.dataset.playLabel);
 
-    if (rotating && inView && !reduce && !pointerInside && !document.hidden) {
-        timer = window.setInterval(() => move(1), slideDelay);
+    if (rotating && inView && !reduce && !track.matches(':focus-visible') && !document.hidden) {
+        timer = window.setInterval(() => {
+            if (!scrollTimeout) move(1);
+        }, slideDelay);
     }
-}
-
-function pause() {
-    rotating = false;
-    updatePlayback();
 }
 
 playback.addEventListener('click', () => {
@@ -92,33 +88,13 @@ playback.addEventListener('click', () => {
 
 for (const button of controls.querySelectorAll('[data-seasonal-step]')) {
     button.addEventListener('click', () => {
-        pause();
         move(Number(button.dataset.seasonalStep));
+        updatePlayback();
     });
 }
 
-carousel.addEventListener('focusin', (event) => {
-    if (event.target.matches(':focus-visible')) pause();
-});
-
-carousel.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-        pointerInside = true;
-        updatePlayback();
-    }
-});
-
-carousel.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') {
-        pointerInside = false;
-        updatePlayback();
-    }
-});
-
-track.addEventListener('pointerdown', pause);
-track.addEventListener('wheel', (event) => {
-    if (event.deltaX || event.shiftKey) pause();
-}, { passive: true });
+track.addEventListener('focus', updatePlayback);
+track.addEventListener('blur', updatePlayback);
 
 track.addEventListener('scroll', () => {
     const position = track.scrollLeft;
@@ -130,6 +106,7 @@ track.addEventListener('scroll', () => {
     setActive(closest);
     window.clearTimeout(scrollTimeout);
     scrollTimeout = window.setTimeout(() => {
+        scrollTimeout = undefined;
         const original = duplicates.get(activeSlide);
         if (original) jumpTo(original);
     }, 150);

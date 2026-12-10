@@ -172,20 +172,22 @@
                 <a class="outline-button" href="{{ page_url('contact') }}#map-heading">{{ t('Get directions') }}</a>
             </section>
 
-            <section class="redemption-returns" aria-labelledby="returns-heading">
-                <h2 id="returns-heading">{{ t('Where to bring your returns') }}</h2>
+            <div class="redemption-returns">
+                <h2>{{ t('Where to bring your returns') }}</h2>
                 <p>{{ t('We provide bags and boxes so you can separate your cans, plastic bottles, and glass bottles.') }}</p>
-                <div class="redemption-options">
-                    <div class="redemption-option">
-                        <h3>{{ t('Small returns') }}</h3>
-                        <p>{{ t('Use the') }} {{ t('front entrance') }}. {{ t('You can sort your empties inside.') }}</p>
-                    </div>
-                    <div class="redemption-option">
-                        <h3>{{ t('Large returns') }}</h3>
-                        <p>{{ t('Use the') }} {{ t('back entrance') }}. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
-                    </div>
-                </div>
-            </section>
+            </div>
+            <div class="redemption-option">
+                <h3>{{ t('Small returns') }}</h3>
+                <p>{{ t('Use the front entrance. There’s space inside the store to sort your returns.') }}</p>
+            </div>
+            <div class="redemption-option">
+                <h3>{{ t('Large returns') }}</h3>
+                <p>{{ t('Use the') }} {{ t('back entrance') }}. {{ t('There’s space to sort your empties or drop off large returns you’ve already sorted.') }}</p>
+            </div>
+            <div class="redemption-option redemption-return-note">
+                <h3>{{ t('Before you bring your returns') }}</h3>
+                <p>{{ t('We recommend sorting your returns at home for an easier and quicker drop-off. We are glad to supply you with bags and boxes. Please bring your bottles and cans clean and empty.') }}</p>
+            </div>
         </div>
 
         <section class="redemption-sorting service-band" id="sorting-guide" aria-labelledby="sorting-heading">
