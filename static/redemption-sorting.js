@@ -188,7 +188,7 @@ document.querySelectorAll('.redemption-sorting-poster').forEach((link) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
         event.preventDefault();
-        const image = new Image(1280, Number(link.dataset.imageHeight));
+        const image = new Image();
         image.alt = link.dataset.imageAlt;
         image.src = link.href;
         guideImageArea.replaceChildren(image);

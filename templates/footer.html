@@ -15,7 +15,7 @@
                 <address class="footer-address">
                     {{ business.street }}<br>
                     {{ business.locality }}<br>
-                    <a href="{{ business.phone_href }}">{{ business.phone }}</a><br>
+                    <a href="{{ phone_href }}">{{ business.phone }}</a><br>
                     <a href="mailto:{{ business.email }}">{{ business.email }}</a>
                 </address>
             </section>
@@ -24,9 +24,9 @@
                 <section aria-labelledby="footer-hours-heading">
                     <h2 id="footer-hours-heading">{{ t('Store Hours') }}</h2>
                     <dl class="business-hours">
-                        {% for days, hours in business.hours.items() %}
-                        <dt>{{ t(days) }}</dt>
-                        <dd>{{ t(hours) }}</dd>
+                        {% for row in business.hours %}
+                        <dt>{{ localize(row.days) }}</dt>
+                        <dd>{{ localize(row.time) }}</dd>
                         {% endfor %}
                     </dl>
                 </section>
@@ -34,10 +34,15 @@
                 <section aria-labelledby="footer-social-heading">
                     <h2 id="footer-social-heading">{{ t('Follow Us') }}</h2>
                     <ul class="footer-social">
-                        {% for name, url in social_links.items() if url %}
+                        {% for social in business.social_links %}
                         <li>
-                            <a href="{{ url }}" target="_blank" rel="noopener noreferrer">
-                                <img src="{{ url_for('static', path='images/' ~ (name | lower) ~ '.svg').path }}" alt="{{ name }}" width="24" height="24">
+                            {% set icon = photos.get((social.name | lower) ~ '_icon') %}
+                            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">
+                                {% if icon and icon.src %}
+                                <img src="{{ image_url(icon.src) }}" alt="{{ social.name }}" width="24" height="24">
+                                {% else %}
+                                {{ social.name }}
+                                {% endif %}
                             </a>
                         </li>
                         {% endfor %}

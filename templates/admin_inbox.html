@@ -1,0 +1,50 @@
+<section class="admin-section" id="contact-inbox" aria-labelledby="inbox-heading" hidden>
+    <h2 id="inbox-heading">{{ t('Contact inbox') }}</h2>
+    <div class="inbox-toolbar">
+        <label>
+            <span>{{ t('Inquiry topic') }}</span>
+            <select data-inbox-topic>
+                <option value="all">{{ t('All topics') }}</option>
+                {% for value, label in contact_topics.items() %}
+                <option value="{{ value }}">{{ t(label) }}</option>
+                {% endfor %}
+                <option value="none">{{ t('No topic selected') }}</option>
+            </select>
+        </label>
+        <label>
+            <span>{{ t('Message status') }}</span>
+            <select data-inbox-status>
+                <option value="all">{{ t('All messages') }}</option>
+                <option value="unread">{{ t('Unread') }}</option>
+                <option value="read">{{ t('Read') }}</option>
+            </select>
+        </label>
+        <button class="outline-button" type="button" data-inbox-refresh>{{ t('Refresh messages') }}</button>
+    </div>
+    <p role="status" class="admin-feedback" data-inbox-feedback></p>
+    <div class="admin-rows" data-inbox-messages></div>
+    <div class="admin-actions inbox-pagination" data-inbox-pagination hidden>
+        <button class="outline-button" type="button" data-inbox-previous hidden>{{ t('Previous messages') }}</button>
+        <button class="outline-button" type="button" data-inbox-next hidden>{{ t('Next messages') }}</button>
+    </div>
+    <template data-inbox-row>
+        <details class="admin-row inbox-message">
+            <summary>
+                <strong data-sender></strong>
+                <span data-topic></span>
+                <span data-state class="inbox-state"></span>
+                <time data-time></time>
+            </summary>
+            <div class="admin-fields">
+                <dl class="inbox-details">
+                    <dt>{{ t('Email') }}</dt><dd data-email></dd>
+                    <dt data-phone-label>{{ t('Phone') }}</dt><dd data-phone></dd>
+                </dl>
+                <p data-body class="inbox-body"></p>
+            </div>
+            <div class="admin-actions">
+                <button class="outline-button" type="button" data-mark></button>
+            </div>
+        </details>
+    </template>
+</section>

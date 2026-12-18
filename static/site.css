@@ -2024,3 +2024,29 @@ button,
     }
 
 }
+
+.catalog-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+}
+
+.seasonal-caption {
+    margin: 0.5rem 0 0;
+    padding-inline: 0.4rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.contact-form-actions [data-contact-status]:empty {
+    display: none;
+}

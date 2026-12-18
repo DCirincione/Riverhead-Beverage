@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% from "photo_placeholder.html" import photo_placeholder with context %}
+{% from "photos.html" import picture with context %}
 
 {% block description %}{{ t('Explore Riverhead Beverage’s beer and drink selection, seasonal releases, keg and special order inquiries, and business delivery.') }}{% endblock %}
 
 {% block head %}
+    {% if site.seasonal.slides | length > 1 %}
     <script src="{{ url_for('static', path='seasonal-carousel.js').path }}" defer></script>
+    {% endif %}
 {% endblock %}
 
 {% block content %}
@@ -17,7 +20,7 @@
                     <a class="button" href="#what-we-carry">{{ t('See what we carry') }}</a>
                 </div>
                 <div class="hero-media">
-                    <img src="{{ url_for('static', path='images/beverages-on-ice.webp').path }}" alt="{{ t('Chilled bottles and a can nestled in ice') }}" width="1440" height="960" fetchpriority="high">
+                    {{ picture(photos.hero, width=1440, height=960, priority=true) }}
                 </div>
                 <a class="hero-scroll" href="#what-we-carry" aria-label="{{ t('Scroll to What We Carry') }}">
                     <span aria-hidden="true">↓</span>
@@ -26,50 +29,41 @@
         </section>
 
         <section class="shell home-section section-divider" id="what-we-carry" aria-labelledby="selection-heading" tabindex="-1">
-            <h2 id="selection-heading">{{ t('What We Carry') }}</h2>
+            <h2 id="selection-heading">{{ localize(site.catalog.title) }}</h2>
             <div class="home-catalog">
+                {% for card in site.catalog.cards %}
                 <article class="home-card">
-                    {{ photo_placeholder(t('A wide shot of the craft beer cooler with IPAs and a mix of other craft styles.')) }}
-                    <h3>{{ t('Craft Beer & IPAs') }}</h3>
+                    {% if card.photo.src %}
+                    {{ picture(card.photo, 'catalog-photo', 640, 400) }}
+                    {% elif localize(card.photo.alt) %}
+                    {{ photo_placeholder(localize(card.photo.alt)) }}
+                    {% endif %}
+                    <h3>{{ localize(card.title) }}</h3>
+                    {% if localize(card.description) %}<p>{{ localize(card.description) }}</p>{% endif %}
                 </article>
-                <article class="home-card">
-                    {{ photo_placeholder(t('A wide shot of the domestic and imported beer shelves with the labels facing forward.')) }}
-                    <h3>{{ t('Domestic & Imported Beer') }}</h3>
-                </article>
-                <article class="home-card">
-                    {{ photo_placeholder(t('A close-up of a few ciders with their labels visible.')) }}
-                    <h3>{{ t('Ciders') }}</h3>
-                </article>
-                <article class="home-card">
-                    {{ photo_placeholder(t('A wide shot of the soda, water, sports drink, and energy drink shelves or coolers.')) }}
-                    <h3>{{ t('Soda, Water & More') }}</h3>
-                    <p>{{ t('Gatorade, energy drinks, and more.') }}</p>
-                </article>
+                {% endfor %}
             </div>
         </section>
 
-        <section class="home-seasonal section-divider" aria-labelledby="seasonal-heading" data-seasonal-carousel>
+        <section class="home-seasonal section-divider" aria-labelledby="seasonal-heading" {% if site.seasonal.slides | length > 1 %}data-seasonal-carousel{% endif %}>
             <div class="shell home-section home-feature">
                 <div class="home-feature-copy">
-                    <h2 id="seasonal-heading">{{ t('Seasonal Picks') }}</h2>
-                    <p>{{ t('Keep an eye on the seasonal cooler for returning favorites and new releases. Stop in to see what’s on the shelf now.') }}</p>
+                    <h2 id="seasonal-heading">{{ localize(site.seasonal.title) }}</h2>
+                    <p>{{ localize(site.seasonal.description) }}</p>
                 </div>
+                {% if site.seasonal.slides %}
                 <div class="seasonal-gallery">
                     <ul class="seasonal-track" id="seasonal-picks" role="list" aria-label="{{ t('Seasonal beer selection') }}" tabindex="0">
+                        {% for slide in site.seasonal.slides %}
                         <li class="seasonal-slide">
-                            <img class="seasonal-photo" src="{{ url_for('static', path='images/seasonal-pumpkin-beers.jpg').path }}"
-                                 alt="{{ t('Pumpkin ales and other fall beers displayed on store shelves.') }}"
-                                 width="387" height="516" loading="lazy" decoding="async">
+                            {% if slide.photo.src %}
+                            {{ picture(slide.photo, 'seasonal-photo', 387, 516) }}
+                            {% elif localize(slide.photo.alt) %}
+                            {{ photo_placeholder(localize(slide.photo.alt)) }}
+                            {% endif %}
+                            {% if localize(slide.caption) %}<p class="seasonal-caption">{{ localize(slide.caption) }}</p>{% endif %}
                         </li>
-                        <li class="seasonal-slide">
-                            {{ photo_placeholder(t('A close-up of Oktoberfest beer bottles or cans on the shelf.')) }}
-                        </li>
-                        <li class="seasonal-slide">
-                            {{ photo_placeholder(t('A photo of the winter beer display with the product labels visible.')) }}
-                        </li>
-                        <li class="seasonal-slide">
-                            {{ photo_placeholder(t('A photo of summer seasonal beers in the cooler, with the labels facing forward.')) }}
-                        </li>
+                        {% endfor %}
                     </ul>
                     <div class="seasonal-controls" role="group" aria-label="{{ t('Seasonal carousel controls') }}" hidden>
                         <button class="outline-button seasonal-arrow" type="button" aria-controls="seasonal-picks" aria-label="{{ t('Previous seasonal pick') }}" data-seasonal-step="-1">‹</button>
@@ -84,23 +78,20 @@
                         <button class="outline-button seasonal-arrow" type="button" aria-controls="seasonal-picks" aria-label="{{ t('Next seasonal pick') }}" data-seasonal-step="1">›</button>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </section>
 
         <div class="service-band">
             <div class="shell home-section home-services">
                 <section class="home-service" aria-labelledby="kegs-heading">
-                    <img class="home-service-photo" src="{{ url_for('static', path='images/wholesale-kegs.webp').path }}"
-                         alt="{{ t('Beer kegs strapped inside the delivery van beside cases of beer.') }}"
-                         width="882" height="590" loading="lazy" decoding="async">
+                    {{ picture(photos.home_kegs, 'home-service-photo', 882, 590) }}
                     <h2 id="kegs-heading">{{ t('Kegs & Special Orders') }}</h2>
                     <p>{{ t('Looking for a keg or a case of something we don’t normally stock? Tell us what you’re looking for, the size or quantity, and when you need it. We’ll check if we can order it.') }}</p>
                     <a class="outline-button" href="{{ page_url('contact', topic='keg') }}#message-heading">{{ t('Ask about a keg or special order') }}</a>
                 </section>
                 <section class="home-service" aria-labelledby="delivery-heading">
-                    <img class="home-service-photo" src="{{ url_for('static', path='images/wholesale-cases.webp').path }}"
-                         alt="{{ t('Cases of beer and soda loaded inside the delivery van.') }}"
-                         width="882" height="590" loading="lazy" decoding="async">
+                    {{ picture(photos.home_delivery, 'home-service-photo', 882, 590) }}
                     <h2 id="delivery-heading">{{ t('Business Delivery') }}</h2>
                     <p>{{ t('We deliver to local business accounts. Tell us about your business and what you need stocked to get started.') }}</p>
                     <a class="outline-button" href="{{ page_url('wholesale') }}">{{ t('Explore wholesale delivery') }}</a>
@@ -116,9 +107,9 @@
                 <div>
                     <h3>{{ t('Store Hours') }}</h3>
                     <dl class="business-hours">
-                        {% for days, hours in business.hours.items() %}
-                        <dt>{{ t(days) }}</dt>
-                        <dd>{{ t(hours) }}</dd>
+                        {% for row in business.hours %}
+                        <dt>{{ localize(row.days) }}</dt>
+                        <dd>{{ localize(row.time) }}</dd>
                         {% endfor %}
                     </dl>
                 </div>
@@ -127,8 +118,6 @@
                     <a class="outline-button" href="{{ page_url('redemption_center') }}">{{ t('Redemption Center') }}</a>
                 </div>
             </div>
-            <img class="home-visit-photo" src="{{ url_for('static', path='images/riverhead-storefront.jpg').path }}"
-                 alt="{{ t('Riverhead Beverage storefront with a blue roof, the store sign, and the front entrance.') }}"
-                 width="1394" height="434" loading="lazy">
+            {{ picture(photos.storefront, 'home-visit-photo', 1394, 434) }}
         </section>
 {% endblock %}

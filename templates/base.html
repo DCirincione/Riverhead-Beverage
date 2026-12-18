@@ -1,4 +1,4 @@
-{% from 'site_details.html' import business, site_pages, social_links -%}
+{% from 'site_details.html' import site_pages -%}
 <!doctype html>
 <html lang="{{ language }}">
 <head>
@@ -7,20 +7,21 @@
     <meta name="description" content="{% block description %}{{ t('Welcome to Riverhead Beverage. Learn about us and find contact information.') }}{% endblock %}">
     <meta name="theme-color" content="#000b26">
     <title>{% block title %}Riverhead Beverage{% endblock %}</title>
-    <link rel="icon" type="image/png" href="{{ url_for('static', path='images/riverhead-beverage.png').path }}">
+    {% if photos.favicon.src %}<link rel="icon" href="{{ image_url(photos.favicon.src) }}">{% endif %}
     <script src="{{ url_for('static', path='accessibility.js').path }}"></script>
-    <script src="{{ url_for('static', path='site.js').path }}" defer></script>
+    {% block site_script %}<script src="{{ url_for('static', path='site.js').path }}" defer></script>{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}">
     {% block head %}{% endblock %}
 </head>
 <body>
     <a class="skip-link" href="#main">{{ t('Skip to content') }}</a>
 
+    {% block site_header %}
     <header class="site-header">
         <div class="shell header-layout">
             <a class="brand" href="{{ page_url('homepage') }}" aria-label="{{ t('Riverhead Beverage home') }}">
                 <span class="brand-mark" aria-hidden="true">
-                    <img src="{{ url_for('static', path='images/riverhead-beverage.png').path }}" alt="" width="447" height="447">
+                    {% if photos.logo.src %}<img src="{{ image_url(photos.logo.src) }}" alt="" width="447" height="447">{% endif %}
                 </span>
                 <span class="brand-name">Riverhead Beverage</span>
             </a>
@@ -41,6 +42,7 @@
             </nav>
         </div>
     </header>
+    {% endblock %}
 
     <button class="outline-button accessibility-trigger" type="button" aria-label="{{ t('Accessibility settings') }}" title="{{ t('Accessibility settings') }}" aria-expanded="false" aria-controls="accessibility-settings" hidden>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -79,6 +81,6 @@
         {% block content %}{% endblock %}
     </main>
 
-    {% include "footer.html" %}
+    {% block site_footer %}{% include "footer.html" %}{% endblock %}
 </body>
 </html>

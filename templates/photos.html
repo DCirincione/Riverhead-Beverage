@@ -1,0 +1,8 @@
+{% macro picture(photo, class='', width=none, height=none, priority=false) -%}
+    {% if photo.src %}
+    <img src="{{ image_url(photo.src) }}" alt="{{ localize(photo.alt) }}"
+         {% if class %}class="{{ class }}"{% endif %}
+         {% if width %}width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %}
+         {% if priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+    {% endif %}
+{%- endmacro %}

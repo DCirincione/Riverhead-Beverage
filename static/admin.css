@@ -1,0 +1,609 @@
+:root:has(.admin-header) {
+    scroll-padding-top: 1rem;
+    background: var(--cream);
+}
+
+.admin-shell {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 74rem);
+    margin-inline: auto;
+}
+
+.admin-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-header-inner,
+.admin-heading,
+.admin-actions,
+.admin-save {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+}
+
+.admin-header-inner,
+.admin-heading {
+    justify-content: space-between;
+}
+
+.admin-header-inner {
+    min-block-size: 4.5rem;
+    padding-block: 0.65rem;
+}
+
+.admin-header .brand {
+    color: var(--navy);
+}
+
+.admin-header .brand-mark {
+    width: 2.55rem;
+    border-radius: 0.45rem;
+    background: var(--navy);
+}
+
+.admin-view-site {
+    color: var(--blue);
+    font-weight: 650;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.admin-view-site span {
+    display: inline-block;
+    margin-inline-start: 0.2em;
+}
+
+.admin-page {
+    background: var(--cream);
+    min-block-size: 80vh;
+}
+
+.admin-masthead {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 0.22rem solid var(--gold);
+}
+
+.admin-masthead::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 32%;
+    background:
+        linear-gradient(90deg, var(--navy), transparent 84%),
+        url('./images/beverages-on-ice.webp') center 47% / cover;
+    opacity: 0.5;
+    content: '';
+}
+
+.admin-heading {
+    min-block-size: clamp(8.5rem, 16vw, 14rem);
+    padding-block: clamp(1.25rem, 3vw, 3.25rem);
+}
+
+.admin-heading h1 {
+    font: 400 clamp(2.2rem, calc(4.8vw * var(--text-scale)), 4.65rem) / 1.03 Georgia, serif;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.admin-page .admin-sign-out {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+.admin-page .admin-sign-out:hover:enabled {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.admin-workspace {
+    padding-block: clamp(1.3rem, 3vw, 2.25rem) max(4rem, var(--accessibility-clearance));
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.35rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.35rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--white);
+}
+
+.admin-nav a {
+    display: grid;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.55rem;
+    font-size: 0.94rem;
+    line-height: 1.25;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-nav a:hover {
+    background: var(--pale-blue);
+}
+
+.admin-nav a[aria-current] {
+    background: var(--navy);
+    color: var(--white);
+    --link-highlight: var(--gold);
+    box-shadow: inset 0 -0.17rem var(--gold);
+}
+
+.admin-sign-in,
+.admin-section,
+.admin-fields,
+.admin-rows,
+.admin-group,
+.admin-picture {
+    display: grid;
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+.admin-sign-in,
+.admin-section {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: clamp(0.85rem, 3vw, 2rem);
+    background: var(--white);
+    box-shadow: 0 0.65rem 2rem rgb(0 11 38 / 6%);
+}
+
+.admin-section {
+    gap: 1.25rem;
+}
+
+.admin-section > h2,
+.admin-sign-in > h2 {
+    font: 400 clamp(1.65rem, calc(2.8vw * var(--text-scale)), 2.65rem) / 1.1 Georgia, serif;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+
+.admin-sign-in {
+    max-inline-size: 28rem;
+    margin-inline: auto;
+    margin-block: clamp(0.75rem, 4vw, 2rem);
+    border-top: 0.25rem solid var(--gold);
+}
+
+.admin-notice {
+    border-inline-start: 0.2rem solid var(--deep-gold);
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.8rem;
+    background: var(--white);
+}
+
+.admin-notice:empty,
+.admin-feedback:empty {
+    display: none;
+}
+
+.admin-sign-in button,
+.admin-group > button,
+.admin-save button {
+    justify-self: start;
+}
+
+.admin-page fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    padding: clamp(0.65rem, 1.6vw, 1rem);
+}
+
+.admin-page legend {
+    max-inline-size: 100%;
+    padding-inline: 0.3rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.admin-page label {
+    display: grid;
+    min-inline-size: 0;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.admin-page input,
+.admin-page textarea,
+.admin-page select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.55rem;
+    border: 1px solid var(--field-border);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    font: inherit;
+    font-weight: 400;
+    color: var(--navy);
+    background: var(--field-background);
+}
+
+.admin-page input[type='file'] {
+    max-inline-size: 100%;
+}
+
+.admin-page textarea {
+    resize: vertical;
+    min-block-size: 4.25rem;
+}
+
+.admin-page [hidden] {
+    display: none;
+}
+
+.admin-pair,
+.admin-picture,
+.inbox-toolbar {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.admin-picture {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-items: start;
+}
+
+.admin-pair > label {
+    align-self: start;
+}
+
+.admin-translation {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.45rem;
+    min-inline-size: 0;
+}
+
+.admin-translation > label {
+    justify-self: stretch;
+}
+
+.admin-albums {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, 29%)), 1fr));
+    gap: 0.85rem;
+    align-items: stretch;
+}
+
+.admin-row {
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    padding: 0.65rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-row summary {
+    position: relative;
+    display: block;
+    padding: 0.3rem 1.6rem 0.3rem 0.3rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.admin-row summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-row summary::after {
+    position: absolute;
+    inset: 0.68rem 0.5rem auto auto;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    content: '';
+}
+
+.admin-row[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.admin-row[open] > .admin-actions,
+.admin-row[open] > .admin-fields,
+.admin-row[open] > .admin-group {
+    margin-top: 0.75rem;
+}
+
+.admin-album {
+    padding: 0;
+    background: var(--field-background);
+}
+
+.admin-album[open],
+.admin-album-compact {
+    grid-column: 1 / -1;
+}
+
+.admin-album[open] {
+    background: var(--white);
+}
+
+.admin-album > summary {
+    display: grid;
+    padding: 0;
+    border-radius: inherit;
+    overflow: hidden;
+}
+
+.admin-album > summary::after {
+    inset-block: auto 1rem;
+    inset-inline-end: 1rem;
+}
+
+.admin-album-title {
+    padding: 0.7rem 2rem 0.7rem 0.85rem;
+}
+
+.admin-album-cover {
+    display: block;
+    aspect-ratio: 2.2;
+    background: var(--pale-blue);
+    overflow: hidden;
+}
+
+.admin-album-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-album-compact:not([open]) > summary {
+    display: flex;
+    align-items: center;
+}
+
+.admin-album-compact:not([open]) > summary::after {
+    inset-block: calc(50% - 0.3rem) auto;
+}
+
+.admin-album-compact .admin-album-cover {
+    flex: 0 0 auto;
+    width: 3.25rem;
+    aspect-ratio: 1;
+}
+
+.admin-album-compact .admin-album-cover img {
+    object-fit: contain;
+}
+
+.admin-sorting-posters {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.admin-sorting-posters h3 {
+    margin: 0;
+    font: 400 1.45rem / 1.2 Georgia, serif;
+}
+
+.admin-sorting-posters .admin-album-cover img {
+    object-fit: contain;
+}
+
+#pictures[data-posters-only] {
+    margin-block-start: 1rem;
+}
+
+#pictures[data-posters-only] > :is(h2, #page-photo-albums) {
+    display: none;
+}
+
+#pictures[data-posters-only] .admin-sorting-posters h3 {
+    font-size: 1.7rem;
+}
+
+.admin-album[open] .admin-album-cover {
+    display: none;
+}
+
+.admin-album[open] > summary {
+    border-bottom: 1px solid var(--line);
+    background: var(--pale-blue);
+}
+
+.admin-album > .admin-fields {
+    padding: 0.3rem clamp(0.6rem, 2vw, 1rem) 1rem;
+}
+
+.admin-picture-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    background: var(--pale-blue);
+    color: var(--muted);
+}
+
+.admin-picture-frame p {
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.admin-photo-library {
+    margin-bottom: 0.7rem;
+    padding: 0;
+    background: var(--white);
+}
+
+.admin-photo-library > summary {
+    padding: 0.8rem 2.2rem 0.8rem 1rem;
+}
+
+.admin-photo-library > summary::after {
+    inset-block: 1.1rem auto;
+    inset-inline-end: 1rem;
+}
+
+.admin-photo-library:not([data-standalone]) > form {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 0.65rem 0.65rem;
+    box-shadow: none;
+}
+
+.admin-photo-library:not([data-standalone]) > form > h2,
+.admin-photo-library[data-standalone] > summary {
+    display: none;
+}
+
+.admin-photo-library[data-standalone] {
+    border: 0;
+    background: transparent;
+}
+
+.admin-photo-needed {
+    display: inline-block;
+    margin-inline-start: 0.55rem;
+    padding: 0.12em 0.5em;
+    border-radius: 0.35rem;
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.admin-preview {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.admin-save {
+    border-top: 1px solid var(--line);
+    padding-block-start: 1rem;
+}
+
+.admin-feedback {
+    color: var(--muted);
+}
+
+.admin-page button {
+    max-inline-size: 100%;
+    min-block-size: 2.45rem;
+    padding: 0.42rem 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.admin-page button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.inbox-toolbar {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    align-items: end;
+    background: var(--pale-blue);
+    border-radius: 0.65rem;
+    padding: clamp(0.65rem, 2vw, 1rem);
+}
+
+.inbox-toolbar button {
+    justify-self: start;
+}
+
+.inbox-message {
+    border-inline-start: 0.2rem solid var(--line);
+}
+
+.inbox-message[data-unread] {
+    border-inline-start-color: var(--deep-gold);
+    background: var(--field-background);
+}
+
+.inbox-message summary > :is(strong, span, time) {
+    display: inline-block;
+    margin-inline-end: 0.65rem;
+    max-inline-size: 100%;
+}
+
+.inbox-message summary time {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.inbox-state {
+    border-radius: 0.4rem;
+    padding: 0.1rem 0.4rem;
+    background: var(--pale-blue);
+    font-size: 0.8rem;
+}
+
+.inbox-message[data-unread] .inbox-state {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+[data-inbox-feedback][data-empty] {
+    border: 1px dashed var(--field-border);
+    border-radius: 0.65rem;
+    padding: clamp(1rem, 5vw, 2.5rem) 0.75rem;
+    text-align: center;
+}
+
+[data-inbox-messages]:empty {
+    display: none;
+}
+
+.inbox-details {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+    margin: 0;
+}
+
+.inbox-details dt {
+    font-weight: 650;
+}
+
+.inbox-details dd {
+    margin: 0;
+}
+
+.inbox-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 42rem) {
+    .admin-nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    }
+
+    .admin-masthead::before {
+        inset-inline-start: 16%;
+        opacity: 0.32;
+    }
+}

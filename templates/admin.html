@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('Site administration') }} | Riverhead Beverage{% endblock %}
+{% block description %}{{ t('Manage the Riverhead Beverage website.') }}{% endblock %}
+{% block site_script %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block site_header %}
+    <header class="admin-header">
+        <div class="admin-shell admin-header-inner">
+            <a class="brand" href="{{ page_url('homepage') }}" aria-label="{{ t('Riverhead Beverage home') }}">
+                {% if photos.logo.src %}
+                <span class="brand-mark"><img src="{{ image_url(photos.logo.src) }}" alt="" width="447" height="447"></span>
+                {% endif %}
+                <span class="brand-name">Riverhead Beverage</span>
+            </a>
+            <a class="admin-view-site" href="{{ page_url('homepage') }}">{{ t('View website') }} <span aria-hidden="true">→</span></a>
+        </div>
+    </header>
+{% endblock %}
+{% block head %}
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="{{ url_for('static', path='admin.css').path }}">
+    <script type="module" src="{{ url_for('static', path='admin.js').path }}"></script>
+{% endblock %}
+
+{% block content %}
+    <div class="admin-page" data-admin data-api="{{ request.scope.get('root_path', '').rstrip('/') }}/admin/api"
+             data-media="{{ media_prefix }}" data-static="{{ static_prefix }}">
+        <div class="admin-masthead">
+            <div class="admin-shell admin-heading">
+                <h1>{{ t('Site administration') }}</h1>
+                <button type="button" class="outline-button admin-sign-out" data-sign-out hidden>{{ t('Sign out') }}</button>
+            </div>
+        </div>
+        <div class="admin-shell admin-workspace">
+            <p class="admin-notice" role="status" data-admin-status></p>
+            <form class="admin-sign-in" data-sign-in hidden>
+                <h2>{{ t('Owner sign-in') }}</h2>
+                <label>{{ t('Email') }}<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+                <label>{{ t('Password') }}<input name="password" type="password" autocomplete="current-password" maxlength="1024" required></label>
+                <button class="button" type="submit">{{ t('Sign in') }}</button>
+            </form>
+            <noscript><p>{{ t('Enable JavaScript to manage site content.') }}</p></noscript>
+            <nav class="admin-nav" aria-label="{{ t('Site content sections') }}" data-admin-nav hidden>
+                <a href="#pictures">{{ t('Pictures') }}</a>
+                <a href="#seasonal-settings">{{ t('Seasonal Picks') }}</a>
+                <a href="#catalog-settings">{{ t('What We Carry') }}</a>
+                <a href="#redemption-settings">{{ t('Redemption sorting') }}</a>
+                <a href="#business-settings">{{ t('Store details') }}</a>
+                <a href="#contact-inbox">{{ t('Contact inbox') }}</a>
+            </nav>
+            {% include 'admin_inbox.html' %}
+            <div data-admin-editor></div>
+        </div>
+        {% set messages = [
+            'Pictures', 'Logo', 'Header logo', 'Browser icon', 'Page images', 'Home page', 'Welcome photo',
+            'Kegs & Special Orders', 'Business Delivery', 'Storefront', 'Wholesale', 'Deliveries in action',
+            'Stock organization', 'Before delivery', 'After delivery', 'Redemption Center', 'Donation logo',
+            'Plastic sorting poster', 'Can sorting poster', 'Glass sorting poster',
+            'Seasonal Picks', 'What We Carry', 'Title', 'Description',
+            'Seasonal slides', 'Selection cards', 'Caption', 'Picture', 'Add picture', 'Add slide',
+            'Add selection card', 'Image description', 'English', 'Spanish', 'Choose an image',
+            'Upload image', 'Remove image', 'Remove entry', 'Move up', 'Move down', 'New entry',
+            'No image selected.', 'Uploading image…', 'Image uploaded. Save the section to publish it.',
+            'Photo needed', 'Photos needed (%(count)s)',
+            'Translate from English', 'Enter English text first.', 'Translating…',
+            'The field changed while translating. Try again.', 'Translation added. Review it before saving.',
+            'Preparing the Spanish language pack…',
+            'Automatic translation is unavailable on this device. Try desktop Chrome or enter Spanish manually.',
+            'The translation is too long for this field. Shorten the English text or enter Spanish manually.',
+            'Translation is temporarily unavailable. Please try again.',
+            'Redemption sorting', 'Plastic bottles', 'Cans', 'Glass bottles', 'Material name', 'Packing rule',
+            'Sorting plan instructions', 'Bag together by size', 'Bag each brand separately',
+            'Box together', 'Container sizes and quantities', 'Container name', 'Quantity per bag or box',
+            'Refund per container in cents (optional)', 'Add container size', 'Shared sorting groups', 'Group name',
+            'Material details', 'Sorting posters',
+            'Brands, one per line', 'Add sorting group', 'Separate brands, one per line', 'Store details',
+            'Street address', 'City, state, and ZIP', 'Phone', 'Email', 'Store Hours', 'Redemption Hours',
+            'Days', 'Hours', 'Add hours', 'Social media', 'Platform name', 'Link URL', 'Add social link',
+            'Save changes', 'Saving…', 'Changes published.', 'Loading dashboard…',
+            'The dashboard is waiting for Supabase configuration.', 'Check your email and password.',
+            'Sign in again to continue.', 'This account or request is not authorized.',
+            'Too many sign-in attempts. Try again shortly.', 'The dashboard is temporarily unavailable.',
+            'The site content table is unavailable. Check the Supabase setup.',
+            'This section has newer changes. Copy your edits before reloading.',
+            'Check the required fields and enter both English and Spanish for each translated field.',
+            'Choose a valid JPG, PNG, WebP, or AVIF image.', 'The file or request is too large.',
+            'The photo could not be uploaded. Check the Supabase Storage setup.',
+            'Use an image of 8 MB or less.',
+            'Read', 'Unread', 'Mark as read', 'Mark as unread',
+            'No messages match these filters.', 'Loading messages…',
+            'The contact inbox is unavailable. Check the Supabase setup.',
+            'This message is no longer available.',
+        ] %}
+        <script type="application/json" data-admin-labels>
+            { {% for message in messages %}{{ message | tojson }}: {{ t(message) | tojson }}{% if not loop.last %},{% endif %}{% endfor %} }
+        </script>
+    </div>
+{% endblock %}

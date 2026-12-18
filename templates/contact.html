@@ -9,11 +9,6 @@
 
 {% block content %}
     {% set address = (business.street ~ ", " ~ business.locality) | urlencode %}
-    {% set topics = {
-        'keg': 'Keg and Special Orders',
-        'wholesale': 'Wholesale and Delivery',
-        'other': 'Other',
-    } %}
     {% set selected_topic = request.query_params.get('topic') %}
     <div class="shell contact-page">
         <h1>{{ t('Contact') }}</h1>
@@ -21,43 +16,50 @@
         <div class="contact-layout">
             <section class="contact-form-panel" aria-labelledby="message-heading">
                 <h2 id="message-heading">{{ t('Send us a message') }}</h2>
-                <form class="contact-form" action="mailto:{{ business.email }}" method="post" data-contact-form
-                      data-subject="{{ t('Riverhead Beverage website inquiry') }}"
-                      data-name-label="{{ t('Name') }}" data-email-label="{{ t('Email') }}" data-phone-label="{{ t('Phone') }}"
+                <form class="contact-form" action="{{ url_for('submit_contact').path }}" method="post" data-contact-form
+                      data-submission-id="{{ submission_id }}"
                       data-required-message="{{ t('Please fill out this field.') }}"
-                      data-email-error="{{ t('Enter a valid email address.') }}">
+                      data-email-error="{{ t('Enter a valid email address.') }}"
+                      data-sending="{{ t('Sending message…') }}"
+                      data-received="{{ t('Your message was sent.') }}"
+                      data-invalid="{{ t('Check your contact information and message, then try again.') }}"
+                      data-send-error="{{ t('We could not send your message. Please try again or email us directly.') }}">
+                    <div class="honeypot" aria-hidden="true">
+                        <label>{{ t('Website') }} <input name="website" tabindex="-1" autocomplete="off" maxlength="254"></label>
+                    </div>
                     <label for="first-name">
                         {{ t('First Name') }}
-                        <input id="first-name" name="first_name" autocomplete="given-name" required>
+                        <input id="first-name" name="first_name" autocomplete="given-name" maxlength="100" required>
                     </label>
                     <label for="last-name">
                         {{ t('Last Name') }}
-                        <input id="last-name" name="last_name" autocomplete="family-name" required>
+                        <input id="last-name" name="last_name" autocomplete="family-name" maxlength="100" required>
                     </label>
                     <label for="phone">
                         {{ t('Phone Number') }} <span class="field-note">{{ t('(optional)') }}</span>
-                        <input id="phone" name="phone" type="tel" autocomplete="tel">
+                        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
                     </label>
                     <label for="email">
                         {{ t('Email') }}
-                        <input id="email" name="email" type="email" autocomplete="email" required>
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
                     </label>
                     <label for="topic" class="contact-full-width">
                         {{ t('What can we help you with?') }} <span class="field-note">{{ t('(optional)') }}</span>
                         <select id="topic" name="topic">
                             <option value="">{{ t('Select a topic') }}</option>
-                            {% for value, label in topics.items() %}
+                            {% for value, label in contact_topics.items() %}
                             <option value="{{ value }}"{% if value == selected_topic %} selected{% endif %}>{{ t(label) }}</option>
                             {% endfor %}
                         </select>
                     </label>
                     <label for="message" class="contact-full-width">
                         {{ t('Message') }}
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
                     </label>
                     <div class="contact-form-actions contact-full-width">
-                        <button class="button" type="submit" aria-describedby="draft-help" disabled>{{ t('Open email draft') }}</button>
-                        <p id="draft-help">{{ t('Review and send your message in your email app.') }}</p>
+                        <button class="button" type="submit" disabled>{{ t('Send message') }}</button>
+                        <p role="status" data-contact-status></p>
+                        <a href="mailto:{{ business.email }}" data-contact-email hidden>{{ t('Email us directly') }}</a>
                         <noscript><p>{{ t('You can email us directly at') }} <a href="mailto:{{ business.email }}">{{ business.email }}</a>.</p></noscript>
                     </div>
                 </form>
@@ -69,27 +71,23 @@
                     <dt>{{ t('Address') }}</dt>
                     <dd>{{ business.street }}<br>{{ business.locality }}</dd>
                     <dt>{{ t('Phone') }}</dt>
-                    <dd><a href="{{ business.phone_href }}">{{ business.phone }}</a></dd>
+                    <dd><a href="{{ phone_href }}">{{ business.phone }}</a></dd>
                     <dt>{{ t('Email') }}</dt>
                     <dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>
                     <dt>{{ t('Business Hours') }}</dt>
                     <dd>
                         <dl class="business-hours">
-                            {% for days, hours in business.hours.items() %}
-                            <dt>{{ t(days) }}</dt>
-                            <dd>{{ t(hours) }}</dd>
+                            {% for row in business.hours %}
+                            <dt>{{ localize(row.days) }}</dt>
+                            <dd>{{ localize(row.time) }}</dd>
                             {% endfor %}
                         </dl>
                     </dd>
                 </dl>
                 <ul class="social-links" aria-label="{{ t('Social media') }}">
-                    {% for name, url in social_links.items() %}
+                    {% for social in business.social_links %}
                     <li>
-                        {% if url %}
-                        <a class="outline-button" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
-                        {% else %}
-                        <span>{{ name }}</span>
-                        {% endif %}
+                        <a class="outline-button" href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.name }}</a>
                     </li>
                     {% endfor %}
                 </ul>
@@ -101,7 +99,7 @@
                 <h2 id="map-heading">{{ t('Find us') }}</h2>
                 <ul class="map-links" aria-label="{{ t('Get directions') }}">
                     <li><a class="outline-button" href="https://maps.apple.com/directions?destination={{ address }}" target="_blank" rel="noopener noreferrer">Apple Maps</a></li>
-                    <li><a class="outline-button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ address }}&amp;destination_place_id=ChIJk1zLOcaK6IkRmGtqXmVv9g4" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+                    <li><a class="outline-button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ address }}{% if business.street == '998 Osborn Ave' and business.locality == 'Riverhead, NY 11901' %}&amp;destination_place_id=ChIJk1zLOcaK6IkRmGtqXmVv9g4{% endif %}" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
                 </ul>
             </div>
             <iframe
